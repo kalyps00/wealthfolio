@@ -481,6 +481,15 @@ async fn initialize_profile_state(
     })
     .await??;
 
+    // [CUSTOM] Bootstrap isolated custom_* SQLite tables after upstream migrations
+    let custom_db_access = db_access.clone();
+    tokio::task::spawn_blocking(move || -> anyhow::Result<()> {
+        let conn = custom_db_access.connect_rusqlite()?;
+        wealthfolio_custom::init_schema(&conn)?;
+        Ok(())
+    })
+    .await??;
+
     let pool = db_access.create_pool_with_owner(database_owner.clone())?;
     let (sync_outbox_wake_sender, sync_outbox_wake_receiver) = tokio::sync::mpsc::channel(128);
     #[cfg(not(feature = "device-sync"))]

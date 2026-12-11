@@ -8740,6 +8740,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "wealthfolio-custom"
+version = "3.13.1"
+dependencies = [
+ "chrono",
+ "log",
+ "rusqlite",
+ "rust_decimal",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "wealthfolio-device-sync"
 version = "3.13.1"
 dependencies = [
@@ -8885,6 +8898,7 @@ dependencies = [
  "wealthfolio-ai",
  "wealthfolio-connect",
  "wealthfolio-core",
+ "wealthfolio-custom",
  "wealthfolio-device-sync",
  "wealthfolio-http",
  "wealthfolio-market-data",

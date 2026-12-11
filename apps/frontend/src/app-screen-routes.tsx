@@ -49,6 +49,8 @@ import GoalsDashboardPage from "@/features/goals/pages/goals-dashboard-page";
 import GoalNewPage from "@/features/goals/pages/goal-new-page";
 import GoalDetailPage from "@/features/goals/pages/goal-detail-page";
 import GoalRetirementGuidePage from "@/features/goals/pages/goal-retirement-guide-page";
+// [CUSTOM] Isolated custom routes for Polish fork features
+import { CustomRoutes } from "@/custom/routes";
 
 // Old deep links carry stage/period/range params and a #cashflow anchor.
 function SpendingInsightsRedirect() {
@@ -117,6 +119,8 @@ export const AppScreenRoutes = memo(function AppScreenRoutes({ location }: AppSc
       <Route path="spending/insights" element={<SpendingInsightsRedirect />} />
       <Route path={SPENDING_ENTRY_PATH} element={<SpendingActivityPage />} />
       <Route path="spending/budget" element={<SpendingBudgetPage />} />
+      {/* [CUSTOM] Isolated Polish fork routes */}
+      <Route path="custom/*" element={<CustomRoutes />} />
       {/* Dynamic addon routes */}
       {dynamicRoutes.map(({ path, addonId, routeId }) => (
         <Route

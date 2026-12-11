@@ -11,6 +11,8 @@ import { installLinuxUndoRedo } from "./linux-undo-redo";
 // Initialize i18next before the app renders. The active language is applied
 // from the stored user setting by the settings provider.
 import "./i18n/i18n";
+// [CUSTOM] Register isolated custom i18next namespace
+import "./custom/i18n";
 
 if (isAddonDevModeEnabled) {
   void import("./addons/addons-dev-mode");

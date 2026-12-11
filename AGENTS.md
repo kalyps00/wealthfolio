@@ -196,3 +196,208 @@ For bug-fix reviews:
   root-cause evidence is missing, explicitly conclude **“fix not verified”**; do
   not imply approval.
 - Inspect the exact PR revision and report validation limitations.
+
+---
+
+<!-- [CUSTOM] BEGIN: Private Fork Rules -->
+
+# Private Fork Rules (Personal Polish Portfolio Tracker)
+
+> **Precedence:** The rules in this section govern all custom work in this
+> private fork and take precedence over upstream instructions above whenever
+> they differ (for example, database table isolation and Docker/web-first
+> priorities). Keep upstream sections above untouched to minimize merge
+> conflicts.
+
+## 1. Project Context & Target Environment
+
+- **Purpose:** Personal, single-user fork of Wealthfolio tailored for Polish
+  retail investing and tax reporting.
+- **Development vs. Production:**
+  - Developed and tested locally on an `x86_64` Linux laptop.
+  - Deployed as a self-hosted Docker container (`linux/arm64`) on a Raspberry
+    Pi 5.
+  - The Axum web server (`wealthfolio-server`) + web frontend bundle
+    (`BUILD_TARGET=web`) is the primary target; `apps/tauri` is secondary (keep
+    the Rust workspace compiling cleanly, but do not spend effort on native
+    desktop/mobile-only UI polish unless needed).
+- **Planned Custom Features:**
+  1. **Custom UI Theme:** Custom color palette overrides via CSS variables /
+     Tailwind v4 (`apps/frontend/src/custom/theme/` or custom theme definition).
+  2. **Polish Retail Treasury Bonds (EDO, COI, TOS):** Interest accrual,
+     capitalization, GUS CPI inflation indexation, and early redemption fee
+     calculations.
+  3. **PIT-38 Tax Tracker:** FIFO cost-basis calculation in PLN, NBP D-1
+     exchange rates, taxable vs. IKE/IKZE account separation, and foreign
+     dividend withholding tax (WHT) reporting.
+  4. **Transaction Importers:** Parsers for XTB exports (XLSX/CSV) and Polish
+     bank statements.
+- **Repository Map:**
+  - `apps/frontend/` — React + TypeScript + Vite + Tailwind CSS v4 + shadcn
+    frontend. Entry: `src/main.tsx`, shell/routes: `src/routes.tsx` &
+    `src/app-screen-routes.tsx`, styling/themes: `src/globals.css` &
+    `src/themes/definitions/`, API adapters: `src/adapters/` (`shared/`, `web/`,
+    `tauri/`).
+  - `apps/server/` — Axum web server (`wealthfolio-server` Docker binary). API
+    router & handlers in `src/api.rs` and `src/api/`, state in
+    `src/main_lib.rs`, config in `src/config.rs`.
+  - `apps/tauri/` — Desktop/mobile Tauri runtime (stubbed out during Docker
+    builds).
+  - `crates/` — Shared Rust workspace crates: `core` (domain services),
+    `storage-sqlite` (Diesel ORM + `rusqlite` + SQLCipher, embedded migrations
+    in `crates/storage-sqlite/migrations/`), `portfolio-engine` (valuation &
+    performance engine), `market-data`, `http`, `spending`, `ai`, `agent-tools`,
+    `wealthfolio-mcp`, `connect`, `device-sync`.
+  - `packages/` — Shared TypeScript packages (`ui`, `addon-sdk`,
+    `addon-dev-tools`).
+  - `Dockerfile`, `compose.yml`, `compose.dev.yml`, `compose.proxy.yml` —
+    Multi-stage Docker build (`node:24-alpine` frontend, `rust:1.99.1-alpine` +
+    `tonistiigi/xx` + `cargo-chef` cross-compiled backend, `alpine:3.24`
+    non-root runtime exposing port `8088`, `/data` volume, default
+    `WF_DB_PATH=/data/wealthfolio.db`).
+- **Database Safety Rule:** Local development, experiments, and automated tests
+  must **ALWAYS** run against an isolated local test SQLite database (for
+  example via `.env.web` / `WF_DB_PATH` pointing to a local dev/test `.db`
+  file). **NEVER** point local dev or tests at the production database or
+  production backups.
+
+## 2. Git & Upstream Sync Workflow
+
+- **`main` is sacred:** Branch `main` is ALWAYS a clean, unmodified mirror of
+  `upstream/main` (`https://github.com/wealthfolio/wealthfolio.git`). Never
+  commit custom changes directly to `main`.
+- **Where custom work lives:** All fork customizations live exclusively on the
+  `custom` branch (and short-lived feature branches branched from and merged
+  back into `custom`).
+- **Upstream Sync Procedure:** Always prefer `merge` over `rebase` when syncing
+  `main` into `custom`, so conflicts are resolved once and branch history is
+  never rewritten:
+
+  ```bash
+  git fetch upstream
+  git checkout main
+  git merge upstream/main --ff-only
+  git checkout custom
+  git merge main
+  ```
+
+- **Conflict Memory (`rerere`):** Enable Git `rerere` locally so repeated merge
+  conflict resolutions are recorded and reused automatically:
+
+  ```bash
+  git config rerere.enabled true
+  ```
+
+## 3. Code Isolation & Conflict Minimization Rules (CRITICAL)
+
+- **Dedicated Custom Directories & Modules:** All custom business logic, UI
+  views, theme overrides, parsers, and API clients must live in isolated custom
+  locations:
+  - **Frontend:** `apps/frontend/src/custom/` (e.g., `theme/`, `bonds/`,
+    `pit38/`, `importers/`, `adapters/`).
+  - **Backend (Rust):** Prefer a dedicated workspace crate (e.g.,
+    `crates/custom/`) or isolated `custom/` submodules under the owning crate
+    (`apps/server/src/api/custom/`, `crates/core/src/custom/`,
+    `crates/storage-sqlite/src/custom/`). Keep Axum handlers thin and place
+    domain logic in Rust library modules with thorough unit tests.
+- **Minimal Upstream Touches:** Modify upstream files only at the bare minimum
+  wiring points (for example, a single line adding a route in
+  `apps/frontend/src/app-screen-routes.tsx`, a navigation menu item, a custom
+  CSS import in `apps/frontend/src/main.tsx` or `globals.css`, or mounting a
+  custom Axum sub-router in `apps/server/src/api.rs`). Never refactor or
+  reformat surrounding upstream code.
+- **Explicit `[CUSTOM]` Markers:** Annotate EVERY edit inside an upstream file
+  with a concise marker comment so custom lines stand out immediately during
+  future merges:
+  - TypeScript / Rust: `// [CUSTOM] <short reason>`
+  - CSS: `/* [CUSTOM] <short reason> */`
+  - TOML / YAML / Dockerfile: `# [CUSTOM] <short reason>`
+  - Markdown / HTML: `<!-- [CUSTOM] <short reason> -->`
+- **Database Schema Isolation:**
+  - Store fork-specific data in dedicated tables prefixed with `custom_` (e.g.,
+    `custom_bonds`, `custom_bond_rates`, `custom_nbp_rates`,
+    `custom_tax_accounts`, `custom_import_batches`).
+  - Do **not** alter existing upstream tables unless strictly unavoidable.
+  - Keep custom schema initialization/migrations isolated from upstream Diesel
+    migrations and `crates/storage-sqlite/src/schema.rs` whenever possible
+    (e.g., dedicated `custom_` schema bootstrap/migrations run after upstream
+    migrations, or clearly separated `*_custom_*` migrations) to avoid merge
+    conflicts on `schema.rs` and migration ordering.
+
+## 4. Domain Rules (Poland)
+
+Use exact decimal arithmetic (`rust_decimal::Decimal`) for all monetary, FX,
+interest, and tax calculations — never floating-point (`f64`).
+
+- **NBP Exchange Rates (D-1 Rule):**
+  - Convert foreign-currency amounts (buys, sells, commissions/fees, dividends,
+    foreign withholding tax) to PLN using the NBP Table A average rate
+    (`kurs średni NBP`) from the **last business day preceding the transaction
+    date (D-1)** (Art. 11a ustawy o PIT).
+  - If D-1 falls on a weekend, Polish public holiday, or any date without a
+    published Table A table, walk backward day-by-day until the most recent
+    published NBP Table A rate is found.
+  - Cache fetched NBP rates in `custom_nbp_rates` so historical calculations
+    remain fast, offline-reproducible, and deterministic.
+- **PIT-38 & FIFO in PLN:**
+  - Match disposals of stocks/ETFs using **FIFO** (First-In, First-Out) per
+    asset/account, with all proceeds, acquisition costs, and commissions
+    converted to PLN at their respective D-1 NBP rates.
+  - Tax rate on capital gains: 19% (Belka tax). Track taxable revenue
+    (`przychód`), deductible costs (`koszty uzyskania przychodu`), and net
+    income/loss (`dochód/strata`) per tax year.
+- **Taxable vs. IKE / IKZE Accounts:**
+  - Explicitly classify accounts as standard taxable vs. tax-advantaged
+    retirement wrappers (**IKE**, **IKZE**, and OIPE if applicable).
+  - Transactions and dividends inside IKE/IKZE accounts are **excluded** from
+    PIT-38 taxable calculations, while still included in overall portfolio
+    holdings and net worth.
+- **Foreign Dividends & Withholding Tax (WHT):**
+  - Convert gross dividend and foreign tax withheld to PLN at the D-1 NBP rate
+    preceding the payout date.
+  - Calculate Polish tax due (19% of gross PLN dividend), credit foreign WHT up
+    to the applicable double-taxation treaty cap (e.g., 15% for US equities with
+    W-8BEN), and report the remaining Polish top-up tax due in PIT-38.
+- **Polish Retail Treasury Bonds (`Obligacje Skarbowe`: EDO, COI, TOS):**
+  - Nominal face value: `100.00 PLN` per bond.
+  - **TOS** (3-year fixed): fixed annual rate with annual interest
+    capitalization (`kapitalizacja roczna`); 19% Belka tax settled at maturity
+    or early redemption.
+  - **COI** (4-year inflation-indexed): fixed rate in Year 1; Years 2–4 =
+    `max(0%, GUS annual CPI y/y) + fixed margin`; annual interest payout (no
+    capitalization, 19% Belka tax deducted on each payout).
+  - **EDO** (10-year inflation-indexed): fixed rate in Year 1; Years 2–10 =
+    `max(0%, GUS annual CPI y/y) + fixed margin`; annual interest
+    capitalization; 19% Belka tax deferred until maturity or early redemption.
+  - **Early Redemption Fee (`opłata za wcześniejszy wykup`):** Configurable per
+    bond series/type (varies by issue series, e.g., 2.00–3.00 PLN for EDO,
+    0.70–2.00 PLN for COI, 1.00 PLN for TOS), capped at accrued interest so
+    principal never drops below nominal `100.00 PLN`. Valuation should expose
+    both gross accrued value and net early-redemption value (after early
+    redemption fee and 19% Belka tax on remaining interest).
+
+## 5. Build & Deployment Notes (`linux/arm64` / Raspberry Pi 5)
+
+- **Cross-Compilation & Alpine/musl Compatibility:**
+  - The production Docker image (`Dockerfile`) cross-compiles
+    `wealthfolio-server` for `linux/arm64` (`aarch64-unknown-linux-musl`) on
+    Alpine Linux using `tonistiigi/xx`, `cargo-chef`, and statically linked
+    vendored OpenSSL/SQLCipher.
+  - **Do not** add Rust or Node dependencies that fail to cross-compile to
+    `aarch64-unknown-linux-musl` or require glibc-only prebuilt binaries /
+    non-vendored C libraries. Prefer pure-Rust crates (e.g., `calamine`, `csv`,
+    `rust_decimal`, `reqwest` with `rustls`).
+  - Always keep `Cargo.lock` and `pnpm-lock.yaml` in sync after dependency
+    changes — `Dockerfile` builds with `cargo --locked` and
+    `pnpm install --frozen-lockfile`.
+- **Raspberry Pi 5 Runtime Constraints:**
+  - `compose.yml` runs the container as non-root (`1000:1000`), with a
+    `read_only: true` root filesystem, writable `/data` volume, `64M` `/tmp`
+    tmpfs, and a default `512M` memory limit. Keep all persistent state under
+    `/data` (via `WF_DATA_DIR` / `WF_DB_PATH`) and avoid high-memory in-process
+    workloads.
+  - Whenever adding new crates or changing build/Docker files, verify the ARM64
+    container build with Docker Buildx:
+    `docker buildx build --platform linux/arm64 .`
+
+<!-- [CUSTOM] END: Private Fork Rules -->

@@ -3,6 +3,8 @@ import { Icons } from "@wealthfolio/ui/components/ui/icons";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { getAddonNavPinKey, useAddonNavigationPins } from "./addon-navigation-pins";
+// [CUSTOM] Isolated Polish fork navigation entries
+import { buildCustomNavItems } from "@/custom/nav";
 
 export interface NavLink {
   id?: string;
@@ -69,6 +71,8 @@ function buildStaticNavigation(t: TFunction): NavigationProps {
         keywords: ["ai", "assistant", "chat", "help", "ask"],
         label: t("common:nav.label_assistant"),
       },
+      // [CUSTOM] Polish fork hub navigation item
+      ...buildCustomNavItems(t),
     ],
     secondary: [
       {

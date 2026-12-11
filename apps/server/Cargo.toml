@@ -16,6 +16,8 @@ wealthfolio-ai = { workspace = true }
 wealthfolio-spending = { workspace = true }
 wealthfolio-agent-tools = { workspace = true }
 wealthfolio-mcp = { workspace = true }
+# [CUSTOM] Isolated crate for Polish fork domain logic and custom_* tables
+wealthfolio-custom = { workspace = true }
 
 # Web framework
 axum = { version = "0.8", features = ["json", "macros", "multipart"] }

@@ -41,6 +41,8 @@ mod assets;
 pub(crate) mod cloud_backups;
 #[cfg(any(feature = "connect-sync", feature = "device-sync"))]
 pub mod connect;
+// [CUSTOM] Polish fork API routes
+mod custom;
 mod custom_providers;
 mod data_exports;
 mod database_backups;
@@ -219,7 +221,9 @@ fn app_router_with_profiles(
         .merge(custom_providers::router())
         .merge(spending::router())
         .merge(allocation_targets::router())
-        .merge(agent_access::router());
+        .merge(agent_access::router())
+        // [CUSTOM] Polish fork routes (/api/v1/custom/*)
+        .nest("/custom", custom::router());
 
     #[cfg(feature = "device-sync")]
     {

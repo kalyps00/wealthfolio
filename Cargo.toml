@@ -100,3 +100,5 @@ wealthfolio-spending = { path = "crates/spending" }
 wealthfolio-agent-tools = { path = "crates/agent-tools" }
 wealthfolio-mcp = { path = "crates/wealthfolio-mcp" }
 wealthfolio-portfolio-engine = { path = "crates/portfolio-engine" }
+# [CUSTOM] Isolated crate for Polish fork domain logic and custom_* tables
+wealthfolio-custom = { path = "crates/custom" }

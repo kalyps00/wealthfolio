@@ -1,0 +1,28 @@
+{
+  "nav": {
+    "hub": "Poland Hub",
+    "hub_label": "Polish Treasury bonds, XTB/Pekao importer, and PIT-38 tax tools"
+  },
+  "overview": {
+    "title": "Poland Portfolio Hub",
+    "subtitle": "Isolated modules for Polish retail Treasury bonds, XTB & Bank Pekao imports, and PIT-38 tax reporting.",
+    "refresh": "Refresh status",
+    "backend_status_title": "Custom Backend Status",
+    "backend_status_description": "Health check for /api/v1/custom/health and isolated custom_* SQLite tables.",
+    "status_ok": "Online",
+    "status_uninitialized": "Uninitialized",
+    "status_error": "Unavailable",
+    "status_loading": "Checking...",
+    "schema_version": "Schema version",
+    "tables_label": "Custom tables",
+    "no_tables": "No custom_* tables detected",
+    "modules_title": "Planned Modules",
+    "module_bonds_title": "Polish Treasury Bonds (EDO / COI / TOS)",
+    "module_bonds_description": "Daily interest accrual, GUS CPI indexation, IKE-Obligacje support, early redemption simulator, and Net Worth sync.",
+    "module_importer_title": "Transaction Importer (XTB & Pekao)",
+    "module_importer_description": "Idempotent XLSX/CSV imports with preview, CFD warnings, and Polish vs. foreign dividend classification.",
+    "module_pit38_title": "PIT-38 & IKE / IKZE Tax Center",
+    "module_pit38_description": "PLN FIFO cost basis with NBP D-1 rates, PIT/ZG country breakdown, 5-year loss carryforward, and Q4 Tax-Loss Harvesting.",
+    "badge_planned": "Planned"
+  }
+}
