@@ -2,6 +2,7 @@
 //! Wealthfolio fork (Treasury bonds, PIT-38 tax engine, NBP D-1 FX cache,
 //! and XTB / Bank Pekao importers).
 
+pub mod bonds;
 pub mod db;
 pub mod error;
 

@@ -1,13 +1,23 @@
 import { useQuery } from "@tanstack/react-query";
-import { Badge, Button, Icons, Page, PageContent, PageHeader } from "@wealthfolio/ui";
+import {
+  Badge,
+  Button,
+  buttonVariants,
+  Icons,
+  Page,
+  PageContent,
+  PageHeader,
+} from "@wealthfolio/ui";
 import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "@wealthfolio/ui/components/ui/card";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
 import { getCustomHealth } from "../adapters/client";
 import { CUSTOM_NAMESPACE } from "../i18n";
@@ -87,14 +97,27 @@ export function CustomOverviewPage() {
         <section className="space-y-3">
           <h2 className="text-lg font-semibold">{t("overview.modules_title")}</h2>
           <div className="grid gap-4 md:grid-cols-3">
-            <Card>
+            <Card className="flex flex-col justify-between">
               <CardHeader>
                 <div className="flex items-center justify-between gap-2">
                   <CardTitle className="text-base">{t("overview.module_bonds_title")}</CardTitle>
-                  <Badge variant="outline">{t("overview.badge_planned")}</Badge>
+                  <Badge variant="default">{t("overview.badge_active")}</Badge>
                 </div>
                 <CardDescription>{t("overview.module_bonds_description")}</CardDescription>
               </CardHeader>
+              <CardFooter>
+                <Link
+                  to="/custom/bonds"
+                  className={buttonVariants({
+                    variant: "secondary",
+                    size: "sm",
+                    className: "w-full",
+                  })}
+                >
+                  {t("overview.open_module")}
+                  <Icons.ArrowRight className="ms-2 size-4 rtl:rotate-180" />
+                </Link>
+              </CardFooter>
             </Card>
             <Card>
               <CardHeader>

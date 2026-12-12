@@ -10,7 +10,9 @@ use crate::{
     main_lib::AppState,
 };
 
-fn map_custom_error(err: CustomError) -> ApiError {
+mod bonds;
+
+pub(crate) fn map_custom_error(err: CustomError) -> ApiError {
     match err {
         CustomError::Validation(msg) => ApiError::BadRequest(msg),
         CustomError::Database(err) => ApiError::Internal(err.to_string()),
@@ -32,5 +34,7 @@ async fn custom_health(
 }
 
 pub fn router() -> Router {
-    Router::new().route("/health", get(custom_health))
+    Router::new()
+        .route("/health", get(custom_health))
+        .merge(bonds::router())
 }

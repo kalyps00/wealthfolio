@@ -8,9 +8,10 @@ use chrono::Utc;
 use rusqlite::{params, Connection};
 use serde::{Deserialize, Serialize};
 
+use crate::bonds::cpi_seed::seed_historical_cpi;
 use crate::error::CustomResult;
 
-pub const CUSTOM_SCHEMA_VERSION: i64 = 1;
+pub const CUSTOM_SCHEMA_VERSION: i64 = 2;
 
 const SCHEMA_VERSION_KEY: &str = "schema_version";
 const UPDATED_AT_KEY: &str = "updated_at";
@@ -20,6 +21,48 @@ CREATE TABLE IF NOT EXISTS custom_meta (
     key TEXT PRIMARY KEY NOT NULL,
     value TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS custom_bonds (
+    id TEXT PRIMARY KEY NOT NULL,
+    series TEXT NOT NULL,
+    bond_type TEXT NOT NULL CHECK (bond_type IN ('EDO', 'COI', 'TOS')),
+    purchase_date TEXT NOT NULL,
+    quantity INTEGER NOT NULL CHECK (quantity > 0),
+    purchase_price_per_bond TEXT NOT NULL DEFAULT '100.00',
+    first_year_rate_pct TEXT NOT NULL,
+    margin_pct TEXT NOT NULL DEFAULT '0.00',
+    early_redemption_fee_per_bond TEXT NOT NULL,
+    tax_wrapper TEXT NOT NULL DEFAULT 'STANDARD' CHECK (tax_wrapper IN ('STANDARD', 'IKE', 'IKZE')),
+    notes TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_custom_bonds_purchase_date
+    ON custom_bonds (purchase_date);
+
+CREATE TABLE IF NOT EXISTS custom_cpi_rates (
+    year INTEGER NOT NULL,
+    month INTEGER NOT NULL CHECK (month BETWEEN 1 AND 12),
+    cpi_yoy_pct TEXT NOT NULL,
+    source TEXT NOT NULL DEFAULT 'GUS',
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY (year, month)
+);
+
+CREATE TABLE IF NOT EXISTS custom_bond_sync_config (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    enabled INTEGER NOT NULL DEFAULT 0,
+    valuation_mode TEXT NOT NULL DEFAULT 'NET_EARLY_REDEMPTION'
+        CHECK (valuation_mode IN ('NET_EARLY_REDEMPTION', 'GROSS')),
+    asset_id TEXT,
+    asset_name TEXT NOT NULL DEFAULT 'Polish Treasury Bonds (EDO/COI/TOS)',
+    last_synced_at TEXT,
+    last_synced_value TEXT
+);
+
+INSERT OR IGNORE INTO custom_bond_sync_config (id, enabled, valuation_mode, asset_name)
+VALUES (1, 0, 'NET_EARLY_REDEMPTION', 'Polish Treasury Bonds (EDO/COI/TOS)');
 "#;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -34,6 +77,7 @@ pub struct CustomHealthStatus {
 /// Safe to invoke on every server / profile startup after upstream migrations.
 pub fn init_schema(conn: &Connection) -> CustomResult<()> {
     conn.execute_batch(INIT_SQL)?;
+    seed_historical_cpi(conn)?;
 
     let now = Utc::now().to_rfc3339();
     conn.execute(
@@ -96,7 +140,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn init_schema_creates_custom_meta_and_is_idempotent() {
+    fn init_schema_creates_custom_tables_and_is_idempotent() {
         let conn = Connection::open_in_memory().expect("in-memory sqlite");
 
         init_schema(&conn).expect("first init succeeds");
@@ -105,7 +149,15 @@ mod tests {
         let health = check_health(&conn).expect("health check succeeds");
         assert_eq!(health.status, "ok");
         assert_eq!(health.schema_version, CUSTOM_SCHEMA_VERSION);
-        assert_eq!(health.tables, vec!["custom_meta".to_string()]);
+        assert_eq!(
+            health.tables,
+            vec![
+                "custom_bond_sync_config".to_string(),
+                "custom_bonds".to_string(),
+                "custom_cpi_rates".to_string(),
+                "custom_meta".to_string(),
+            ]
+        );
     }
 
     #[test]

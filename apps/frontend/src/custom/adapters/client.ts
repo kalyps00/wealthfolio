@@ -33,6 +33,10 @@ export async function customRequest<T>(path: string, init?: RequestInit): Promis
     throw new CustomApiError(response.status, message || `HTTP ${response.status}`);
   }
 
+  if (response.status === 204) {
+    return undefined as T;
+  }
+
   return (await response.json()) as T;
 }
 
