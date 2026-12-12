@@ -119,14 +119,27 @@ export function CustomOverviewPage() {
                 </Link>
               </CardFooter>
             </Card>
-            <Card>
+            <Card className="flex flex-col justify-between">
               <CardHeader>
                 <div className="flex items-center justify-between gap-2">
                   <CardTitle className="text-base">{t("overview.module_importer_title")}</CardTitle>
-                  <Badge variant="outline">{t("overview.badge_planned")}</Badge>
+                  <Badge variant="default">{t("overview.badge_active")}</Badge>
                 </div>
                 <CardDescription>{t("overview.module_importer_description")}</CardDescription>
               </CardHeader>
+              <CardFooter>
+                <Link
+                  to="/custom/import"
+                  className={buttonVariants({
+                    variant: "secondary",
+                    size: "sm",
+                    className: "w-full",
+                  })}
+                >
+                  {t("overview.open_module")}
+                  <Icons.ArrowRight className="ms-2 size-4 rtl:rotate-180" />
+                </Link>
+              </CardFooter>
             </Card>
             <Card>
               <CardHeader>

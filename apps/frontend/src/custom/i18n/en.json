@@ -141,5 +141,53 @@
       "asset_name_label": "Managed Asset Name in Wealthfolio",
       "last_synced": "Last synced {{value}} at {{date}}"
     }
+  },
+  "importer": {
+    "title": "Transaction Importer (XTB & Bank Pekao)",
+    "subtitle": "Upload XTB XLSX/CSV or Bank Pekao (Pekao24) CSV/XLSX statements with deterministic duplicate protection, CFD guards, and Polish tax classification.",
+    "upload_title": "Upload Statement",
+    "upload_description": "Files are parsed locally on your server. Re-uploading overlapping date ranges safely skips previously imported rows.",
+    "account_label": "Target Wealthfolio Account",
+    "no_accounts": "Create an account in Wealthfolio first",
+    "source_label": "Statement Source",
+    "source_auto": "Auto-detect (XTB / Pekao)",
+    "currency_label": "Fallback Currency",
+    "dropzone_prompt": "Drop an XTB (.xlsx / .csv) or Bank Pekao (.csv / .xlsx) file here, or click to browse",
+    "dropzone_hint": "Supports Polish & English XTB exports, UTF-8 / Windows-1250 Pekao24 CSVs, fractional shares, and automatic duplicate detection.",
+    "parsing": "Parsing statement...",
+    "error_title": "Import error",
+    "commit_done_title": "Import completed",
+    "commit_success": "Imported {{imported}} activities from {{filename}} ({{duplicates}} duplicates skipped).",
+    "preview_title": "Preview",
+    "rows_parsed": "rows parsed",
+    "badge_ready": "Ready",
+    "badge_duplicates": "Duplicates",
+    "badge_warnings": "Warnings",
+    "commit_button": "Import {{count}} selected rows",
+    "row_duplicate": "Duplicate",
+    "row_warning": "Warning",
+    "table": {
+      "date": "Date",
+      "type": "Type",
+      "symbol": "Symbol",
+      "qty_price": "Qty × Price",
+      "amount": "Amount",
+      "tax_class": "Tax Class",
+      "status": "Status / Notes"
+    },
+    "tax": {
+      "pit38_gains": "PIT-38 Gains",
+      "pit38_div": "PIT-38 Foreign Div",
+      "pit38_wht": "PIT-38 WHT",
+      "pl_flat_excluded": "PL 19% (No PIT-38)",
+      "interest_excluded": "Interest 19% (No PIT-38)",
+      "cfd_warning": "CFD (Excluded)",
+      "cash_flow": "Cash Flow"
+    },
+    "history_title": "Recent Import Batches",
+    "history_description": "Audit log of committed statement imports and deduplicated row fingerprints.",
+    "history_empty": "No custom imports recorded yet.",
+    "history_file": "File",
+    "history_imported": "Imported"
   }
 }

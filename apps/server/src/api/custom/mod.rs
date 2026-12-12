@@ -11,6 +11,7 @@ use crate::{
 };
 
 mod bonds;
+mod importers;
 
 pub(crate) fn map_custom_error(err: CustomError) -> ApiError {
     match err {
@@ -37,4 +38,5 @@ pub fn router() -> Router {
     Router::new()
         .route("/health", get(custom_health))
         .merge(bonds::router())
+        .merge(importers::router())
 }

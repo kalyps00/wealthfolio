@@ -5,6 +5,7 @@
 pub mod bonds;
 pub mod db;
 pub mod error;
+pub mod importers;
 
 pub use db::{check_health, init_schema, CustomHealthStatus, CUSTOM_SCHEMA_VERSION};
 pub use error::{CustomError, CustomResult};

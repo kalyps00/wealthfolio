@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 use crate::bonds::cpi_seed::seed_historical_cpi;
 use crate::error::CustomResult;
 
-pub const CUSTOM_SCHEMA_VERSION: i64 = 2;
+pub const CUSTOM_SCHEMA_VERSION: i64 = 3;
 
 const SCHEMA_VERSION_KEY: &str = "schema_version";
 const UPDATED_AT_KEY: &str = "updated_at";
@@ -63,6 +63,30 @@ CREATE TABLE IF NOT EXISTS custom_bond_sync_config (
 
 INSERT OR IGNORE INTO custom_bond_sync_config (id, enabled, valuation_mode, asset_name)
 VALUES (1, 0, 'NET_EARLY_REDEMPTION', 'Polish Treasury Bonds (EDO/COI/TOS)');
+
+CREATE TABLE IF NOT EXISTS custom_import_batches (
+    id TEXT PRIMARY KEY NOT NULL,
+    source TEXT NOT NULL,
+    filename TEXT NOT NULL,
+    account_id TEXT NOT NULL,
+    currency TEXT NOT NULL,
+    total_rows INTEGER NOT NULL,
+    imported_count INTEGER NOT NULL,
+    duplicate_count INTEGER NOT NULL,
+    warning_count INTEGER NOT NULL,
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS custom_imported_rows (
+    fingerprint TEXT PRIMARY KEY NOT NULL,
+    batch_id TEXT NOT NULL,
+    account_id TEXT NOT NULL,
+    source TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_custom_imported_rows_account
+    ON custom_imported_rows (account_id);
 "#;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -155,6 +179,8 @@ mod tests {
                 "custom_bond_sync_config".to_string(),
                 "custom_bonds".to_string(),
                 "custom_cpi_rates".to_string(),
+                "custom_import_batches".to_string(),
+                "custom_imported_rows".to_string(),
                 "custom_meta".to_string(),
             ]
         );
