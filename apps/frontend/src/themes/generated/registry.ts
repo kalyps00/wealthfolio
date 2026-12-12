@@ -18,4 +18,5 @@ export const themes: readonly ThemeDefinition[] = [
   { id: "cyber", name: "Cyber", mode: "dark" },
   { id: "terminal", name: "Terminal", font: "font-mono", mode: "dark" },
   { id: "poster", name: "Poster", font: "font-sans" },
+  { id: "monokai-violet", name: "Monokai Violet", font: "font-sans", mode: "dark" },
 ];
