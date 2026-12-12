@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 use crate::bonds::cpi_seed::seed_historical_cpi;
 use crate::error::CustomResult;
 
-pub const CUSTOM_SCHEMA_VERSION: i64 = 3;
+pub const CUSTOM_SCHEMA_VERSION: i64 = 4;
 
 const SCHEMA_VERSION_KEY: &str = "schema_version";
 const UPDATED_AT_KEY: &str = "updated_at";
@@ -87,6 +87,64 @@ CREATE TABLE IF NOT EXISTS custom_imported_rows (
 
 CREATE INDEX IF NOT EXISTS idx_custom_imported_rows_account
     ON custom_imported_rows (account_id);
+
+CREATE TABLE IF NOT EXISTS custom_nbp_rates (
+    currency TEXT NOT NULL,
+    effective_date TEXT NOT NULL,
+    mid_rate TEXT NOT NULL,
+    table_no TEXT NOT NULL,
+    fetched_at TEXT NOT NULL,
+    PRIMARY KEY (currency, effective_date)
+);
+
+CREATE TABLE IF NOT EXISTS custom_nbp_lookup_cache (
+    currency TEXT NOT NULL,
+    tx_date TEXT NOT NULL,
+    effective_date TEXT NOT NULL,
+    PRIMARY KEY (currency, tx_date)
+);
+
+CREATE TABLE IF NOT EXISTS custom_tax_accounts (
+    account_id TEXT PRIMARY KEY NOT NULL,
+    tax_wrapper TEXT NOT NULL DEFAULT 'TAXABLE'
+        CHECK (tax_wrapper IN ('TAXABLE', 'IKE', 'IKZE', 'OIPE', 'PPK')),
+    notes TEXT,
+    updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS custom_tax_loss_carryforward (
+    tax_year INTEGER PRIMARY KEY NOT NULL,
+    original_loss_pln TEXT NOT NULL,
+    used_amount_pln TEXT NOT NULL DEFAULT '0.00',
+    notes TEXT,
+    updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS custom_wht_treaties (
+    country_code TEXT PRIMARY KEY NOT NULL,
+    country_name TEXT NOT NULL,
+    treaty_cap_pct TEXT NOT NULL,
+    notes TEXT,
+    updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS custom_stooq_config (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    enabled INTEGER NOT NULL DEFAULT 0,
+    updated_at TEXT NOT NULL
+);
+
+INSERT OR IGNORE INTO custom_stooq_config (id, enabled, updated_at)
+VALUES (1, 0, '2026-01-01T00:00:00Z');
+
+CREATE TABLE IF NOT EXISTS custom_stooq_cache (
+    symbol TEXT PRIMARY KEY NOT NULL,
+    stooq_symbol TEXT NOT NULL,
+    quote_date TEXT NOT NULL,
+    close_price TEXT NOT NULL,
+    currency TEXT NOT NULL,
+    fetched_at TEXT NOT NULL
+);
 "#;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -102,6 +160,7 @@ pub struct CustomHealthStatus {
 pub fn init_schema(conn: &Connection) -> CustomResult<()> {
     conn.execute_batch(INIT_SQL)?;
     seed_historical_cpi(conn)?;
+    crate::pit38::repo::seed_default_wht_treaties(conn)?;
 
     let now = Utc::now().to_rfc3339();
     conn.execute(
@@ -182,6 +241,13 @@ mod tests {
                 "custom_import_batches".to_string(),
                 "custom_imported_rows".to_string(),
                 "custom_meta".to_string(),
+                "custom_nbp_lookup_cache".to_string(),
+                "custom_nbp_rates".to_string(),
+                "custom_stooq_cache".to_string(),
+                "custom_stooq_config".to_string(),
+                "custom_tax_accounts".to_string(),
+                "custom_tax_loss_carryforward".to_string(),
+                "custom_wht_treaties".to_string(),
             ]
         );
     }

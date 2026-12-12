@@ -12,10 +12,12 @@ use crate::{
 
 mod bonds;
 mod importers;
+mod pit38;
 
 pub(crate) fn map_custom_error(err: CustomError) -> ApiError {
     match err {
         CustomError::Validation(msg) => ApiError::BadRequest(msg),
+        CustomError::External(msg) => ApiError::BadRequest(msg),
         CustomError::Database(err) => ApiError::Internal(err.to_string()),
     }
 }
@@ -39,4 +41,5 @@ pub fn router() -> Router {
         .route("/health", get(custom_health))
         .merge(bonds::router())
         .merge(importers::router())
+        .merge(pit38::router())
 }

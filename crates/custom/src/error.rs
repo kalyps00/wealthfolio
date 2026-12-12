@@ -9,4 +9,7 @@ pub enum CustomError {
 
     #[error("validation error: {0}")]
     Validation(String),
+
+    #[error("external provider error: {0}")]
+    External(String),
 }

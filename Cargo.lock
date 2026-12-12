@@ -8749,6 +8749,7 @@ dependencies = [
  "hex",
  "log",
  "quick-xml",
+ "reqwest",
  "rusqlite",
  "rust_decimal",
  "rust_decimal_macros",

@@ -189,5 +189,136 @@
     "history_empty": "No custom imports recorded yet.",
     "history_file": "File",
     "history_imported": "Imported"
+  },
+  "pit38": {
+    "title": "PIT-38 & Polish Tax Center",
+    "subtitle": "PLN FIFO cost basis with NBP Table A D-1 rates, PIT/ZG breakdown, 5-year loss carryforward, UPO dividend treaties, IKE/IKZE/PPK limits, Net Liquidation Value, and Q4 Tax-Loss Harvesting.",
+    "year_label": "Tax Year",
+    "sync_nbp": "Sync NBP D-1 Rates",
+    "export_csv": "Export CSV",
+    "error_title": "Could not calculate PIT-38 report",
+    "missing_nbp_title": "Missing NBP Table A D-1 exchange rates",
+    "missing_nbp_body": "{{count}} foreign-currency transaction dates are not yet cached in custom_nbp_rates. Click Sync NBP D-1 Rates to fetch official NBP tables.",
+    "kpi": {
+      "total_tax": "Total PIT-38 Tax Due",
+      "capital_income": "Capital Income / Loss",
+      "net_liquidation": "Net Liquidation Value",
+      "gross_total": "Gross portfolio",
+      "est_belka": "Est. taxable Belka",
+      "excluded": "Excluded from PIT-38"
+    },
+    "tabs": {
+      "summary": "PIT-38 & PIT/ZG",
+      "dividends": "Foreign Dividends & UPO",
+      "fifo": "FIFO Audit (NBP)",
+      "losses": "Loss Carryforward (5y)",
+      "wrappers": "IKE / IKZE / PPK & Stooq",
+      "tlh": "Tax-Loss Harvesting (Q4)"
+    },
+    "boxes": {
+      "title": "PIT-38 Form Mapping ({{year}})",
+      "description": "Ready-to-verify totals aligned with Polish Twój e-PIT fields (Art. 11a NBP D-1, 19% Belka tax).",
+      "box": "Field",
+      "label": "Description",
+      "value": "Amount (PLN)",
+      "poz22": "Revenue from disposal of securities (Przychód)",
+      "poz23": "Deductible acquisition & fee costs (Koszty uzyskania przychodu)",
+      "poz26": "Capital gains income (Dochód)",
+      "poz27": "Capital loss (Strata)",
+      "poz28": "Prior 5-year capital loss deduction (Straty z lat ubiegłych)",
+      "poz30": "Taxable base rounded to full PLN (Podstawa opodatkowania)",
+      "poz31": "19% capital gains tax due (Podatek należny)",
+      "poz45": "19% Polish flat tax on foreign dividends",
+      "poz46": "Foreign withholding tax credit (capped by UPO treaty)",
+      "poz47": "Foreign dividend top-up tax due in Poland"
+    },
+    "pitzg": {
+      "title": "PIT/ZG Country Breakdown",
+      "description": "Capital gains and foreign dividends grouped by issuer country code.",
+      "empty": "No disposals or foreign dividends recorded for this tax year.",
+      "country": "Country",
+      "rev": "Revenue",
+      "cost": "Costs",
+      "income": "Income / Loss",
+      "div_gross": "Foreign Div (Gross)",
+      "div_topup": "PL Top-Up Tax"
+    },
+    "pit8c": {
+      "title": "XTB PIT-8C Cross-Check",
+      "description": "Enter Revenue and Costs from your broker's PIT-8C PDF to spot any rounding or corporate-action discrepancies.",
+      "rev_input": "PIT-8C Revenue (Poz. 22, PLN)",
+      "cost_input": "PIT-8C Costs (Poz. 23, PLN)"
+    },
+    "dividends": {
+      "title": "Foreign Dividends & WHT Audit",
+      "description": "Polish dividends (PL) and XTB free-funds interest (19% settled at source) are automatically excluded.",
+      "empty": "No taxable foreign dividends recorded for this tax year.",
+      "date": "Date",
+      "symbol": "Symbol",
+      "gross_pln": "Gross (PLN)",
+      "wht_pln": "WHT Paid (PLN)",
+      "top_up": "PL Top-Up"
+    },
+    "treaties": {
+      "title": "Double Taxation Treaty (UPO) Credit Caps",
+      "description": "Maximum foreign WHT percentage creditable against Polish 19% dividend tax.",
+      "code": "Country",
+      "name": "Name",
+      "cap": "Max Credit (%)"
+    },
+    "fifo": {
+      "title": "FIFO Lot Matching Audit (PLN / NBP D-1)",
+      "description": "Every matched disposal lot with exact historical NBP Table A numbers.",
+      "empty": "No closed taxable disposals in this tax year.",
+      "buy_sell": "Buy → Sell",
+      "qty": "Qty",
+      "nbp_tables": "NBP D-1 Tables"
+    },
+    "losses": {
+      "title": "5-Year Capital Loss Carryforward (Art. 9 ust. 3)",
+      "description": "Record historical PIT-38 losses from prior 5 tax years to offset positive capital gains.",
+      "year": "Loss Year",
+      "original": "Original Loss (PLN)",
+      "used": "Already Used (PLN)",
+      "remaining": "Remaining (PLN)"
+    },
+    "retirement": {
+      "title": "Polish IKE & IKZE Statutory Limits ({{year}})",
+      "description": "Deposits into accounts tagged IKE or IKZE plus estimated IKZE PIT tax refund.",
+      "remaining": "Remaining:",
+      "ikze_refund": "Estimated IKZE PIT refund by tax bracket:"
+    },
+    "buckets": {
+      "title": "Wealth Buckets (PLN)",
+      "description": "Portfolio split across liquid taxable holdings, Polish Treasury bonds, IKE/IKZE, and PPK.",
+      "liquid": "Liquid (Taxable)",
+      "bonds": "Treasury Bonds (Net)",
+      "ike_ikze": "IKE / IKZE / OIPE",
+      "ppk": "PPK",
+      "total": "Total"
+    },
+    "accounts": {
+      "title": "Account Tax Wrapper Classification",
+      "description": "Accounts tagged IKE, IKZE, OIPE, or PPK are excluded from PIT-38 while remaining in overall Net Worth.",
+      "name": "Account",
+      "currency": "Currency",
+      "wrapper": "Tax Wrapper"
+    },
+    "stooq": {
+      "title": "Optional Stooq GPW Quote Fallback",
+      "description": "Disabled by default (zero external requests). When enabled, fetches CSV quotes from Stooq for GPW/Beta ETF symbols missing on Yahoo.",
+      "enable_label": "Enable Stooq CSV fallback for GPW (.WA) symbols",
+      "symbol_label": "GPW Symbol",
+      "fetch_button": "Fetch Quote"
+    },
+    "tlh": {
+      "title": "Q4 Tax-Loss Harvesting Candidates (PLN)",
+      "description": "Open taxable positions currently at an unrealized PLN loss (including FX impact) that could offset realized capital gains before Dec 31.",
+      "empty": "No open taxable positions with unrealized PLN loss detected.",
+      "cost_pln": "FIFO Cost (PLN)",
+      "mv_pln": "Market Value (PLN)",
+      "loss_pln": "Unrealized Loss",
+      "saving_pln": "19% Belka Saving"
+    }
   }
 }
