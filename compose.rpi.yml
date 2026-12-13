@@ -1,0 +1,33 @@
+# [CUSTOM] Wealthfolio - Raspberry Pi 5 (linux/arm64) + Tailscale Serve overlay
+#
+# Usage:
+#   docker compose --env-file .env.rpi -f compose.yml -f compose.rpi.yml up -d
+#
+# Inherited from compose.yml:
+#   - non-root user 1000:1000
+#   - read_only: true root filesystem + 64M /tmp tmpfs
+#   - 512M memory limit + /api/v1/healthz healthcheck
+#   - no-new-privileges:true
+#
+# Overrides for single-user RPi 5 deployment:
+#   - Custom fork ARM64 image (locally built or loaded via `docker load`)
+#   - Loopback-only host bind (127.0.0.1:8088) for Tailscale Serve HTTPS termination
+#   - Explicit host bind mount for /data (easy backups & NVMe/SD management)
+#   - Warsaw timezone + bounded JSON log rotation for flash storage longevity
+
+services:
+  wealthfolio:
+    image: ${WF_IMAGE:-wealthfolio-custom:arm64}
+    platform: linux/arm64
+    ports: !override
+      - "${WF_BIND_IP:-127.0.0.1}:${WF_PORT:-8088}:8088"
+    volumes: !override
+      - "${WF_DATA_HOST_DIR:-/srv/wealthfolio/data}:/data"
+    environment:
+      TZ: "${TZ:-Europe/Warsaw}"
+      WF_COOKIE_SECURE: "${WF_COOKIE_SECURE:-auto}"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
