@@ -2107,6 +2107,258 @@
   --sidebar-border: #f2f2f2;
 }
 
+:root[data-theme="monokai-pro"] {
+  --radius: 0.625rem;
+  --button-radius: 0.625rem;
+  --control-radius: 0.5rem;
+  --control-height: 2.5rem;
+  --card-radius: var(--radius);
+  --card-border: var(--border);
+  --card-shadow: 0 1px 2px rgb(45 42 46 / 0.05), 0 8px 24px -12px rgb(45 42 46 / 0.12);
+  --popup-radius: 0.75rem;
+  --dialog-radius: 0.875rem;
+  --badge-radius: 9999px;
+  --segmented-radius: 0.5rem;
+  --background: #f9f8f5;
+  --foreground: #2d2a2e;
+  --card: #ffffff;
+  --card-foreground: #2d2a2e;
+  --popover: #ffffff;
+  --popover-foreground: #2d2a2e;
+  --primary: #996900;
+  --primary-foreground: #ffffff;
+  --secondary: #efede8;
+  --secondary-foreground: #3a363c;
+  --muted: #f2f0eb;
+  --muted-foreground: #625f64;
+  --accent: #f5edd6;
+  --accent-foreground: #6e4a00;
+  --destructive: #c42856;
+  --destructive-foreground: #ffffff;
+  --success: #2a7a36;
+  --success-foreground: #ffffff;
+  --warning: #b85a14;
+  --warning-foreground: #ffffff;
+  --info: #0f728a;
+  --info-foreground: #ffffff;
+  --success-subtle: #eaf6ec;
+  --success-subtle-foreground: var(--success);
+  --success-subtle-border: #bddfc3;
+  --destructive-subtle: #fceaf0;
+  --destructive-subtle-foreground: var(--destructive);
+  --destructive-subtle-border: #f0bdd0;
+  --warning-subtle: #fdf1e6;
+  --warning-subtle-foreground: var(--warning);
+  --warning-subtle-border: #f0cda9;
+  --info-subtle: #e6f5f9;
+  --info-subtle-foreground: var(--info);
+  --info-subtle-border: #b6dce6;
+  --border: #e4e0d8;
+  --input: #d2cdc3;
+  --input-bg: #ffffff;
+  --ring: #996900;
+  --chart-1: #996900;
+  --chart-2: #0f728a;
+  --chart-3: #2a7a36;
+  --chart-4: #c95826;
+  --chart-5: #6d4cc2;
+  --chart-6: #c42856;
+  --chart-7: #5b595c;
+  --chart-8: #1f8a70;
+  --chart-9: #7a777c;
+  --chart-stone: #939293;
+  --series-1: var(--chart-1);
+  --series-2: var(--chart-2);
+  --series-3: var(--chart-3);
+  --series-4: var(--chart-4);
+  --series-5: var(--chart-5);
+  --series-6: var(--chart-6);
+  --series-7: var(--chart-7);
+  --series-8: var(--chart-8);
+  --spending-accent: #0f728a;
+  --spending-deep: #996900;
+  --spending-mid: #c95826;
+  --investments: var(--gain);
+  --net-worth: #996900;
+  --sidebar: #f2f0eb;
+  --sidebar-foreground: #2d2a2e;
+  --sidebar-primary: #996900;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f5edd6;
+  --sidebar-accent-foreground: #6e4a00;
+  --sidebar-border: #e4e0d8;
+  --sidebar-ring: #996900;
+  --toast-border: #dad5cc;
+  --fi-stream-1: #996900;
+  --fi-stream-2: #0f728a;
+  --fi-stream-3: #2a7a36;
+  --fi-stream-4: #c95826;
+  --fi-stream-5: #6d4cc2;
+  --heatmap-accent: #996900;
+  --status-warn: #b85a14;
+  --event-default: #996900;
+  --event-today: #c42856;
+  --heatmap-positive-low: #b8e3bf;
+  --heatmap-positive-high: #2a7a36;
+  --heatmap-negative-low: #f7bfd0;
+  --heatmap-negative-high: #b0224c;
+  --heatmap-blue-low: #b5dbfa;
+  --heatmap-blue-high: #145ea8;
+  --heatmap-positive-mid: color-mix(
+    in srgb,
+    var(--heatmap-positive-low),
+    var(--heatmap-positive-high)
+  );
+  --heatmap-negative-mid: color-mix(
+    in srgb,
+    var(--heatmap-negative-low),
+    var(--heatmap-negative-high)
+  );
+  --heatmap-blue-mid: color-mix(in srgb, var(--heatmap-blue-low), var(--heatmap-blue-high));
+  --heatmap-label-dark: #221f22;
+  --heatmap-label-light: #fcfcfa;
+}
+
+:root[data-theme="monokai-pro"].dark {
+  --card-border: #49464b;
+  --card-shadow:
+    inset 0 1px 0 rgb(252 252 250 / 0.05), 0 1px 2px rgb(0 0 0 / 0.35),
+    0 12px 28px -12px rgb(16 14 16 / 0.65);
+  --button-shadow: 0 0 12px -3px color-mix(in srgb, var(--primary) 38%, transparent);
+  --background: #2d2a2e;
+  --foreground: #fcfcfa;
+  --card: #363338;
+  --card-foreground: #fcfcfa;
+  --popover: #403e41;
+  --popover-foreground: #fcfcfa;
+  --primary: #ffd866;
+  --primary-foreground: #221f22;
+  --secondary: #403e41;
+  --secondary-foreground: #fcfcfa;
+  --muted: #282529;
+  --muted-foreground: #a6a5a6;
+  --accent: #463f30;
+  --accent-foreground: #ffd866;
+  --destructive: #ff6188;
+  --destructive-foreground: #260812;
+  --success: #a9dc76;
+  --success-foreground: #192411;
+  --warning: #fc9867;
+  --warning-foreground: #261309;
+  --info: #78dce8;
+  --info-foreground: #092024;
+  --success-subtle: #2b3823;
+  --success-subtle-foreground: #b8e688;
+  --success-subtle-border: #445c34;
+  --destructive-subtle: #40212b;
+  --destructive-subtle-foreground: #ff85a3;
+  --destructive-subtle-border: #6e3145;
+  --warning-subtle: #402d22;
+  --warning-subtle-foreground: #fdb089;
+  --warning-subtle-border: #6e4832;
+  --info-subtle: #20373d;
+  --info-subtle-foreground: #9de8f1;
+  --info-subtle-border: #335b66;
+  --border: #49464b;
+  --input: #5b595c;
+  --input-bg: #262327;
+  --ring: #ffd866;
+  --chart-1: #ffd866;
+  --chart-2: #78dce8;
+  --chart-3: #a9dc76;
+  --chart-4: #fc9867;
+  --chart-5: #ab9df2;
+  --chart-6: #ff6188;
+  --chart-7: #c1c0c0;
+  --chart-8: #6ad4b0;
+  --chart-9: #939293;
+  --chart-stone: #727072;
+  --spending-accent: #78dce8;
+  --spending-deep: #ffd866;
+  --spending-mid: #fc9867;
+  --investments: var(--gain);
+  --net-worth: #ffd866;
+  --sidebar: #221f22;
+  --sidebar-foreground: #f2f1ef;
+  --sidebar-primary: #ffd866;
+  --sidebar-primary-foreground: #221f22;
+  --sidebar-accent: #39353a;
+  --sidebar-accent-foreground: #ffd866;
+  --sidebar-border: #383539;
+  --sidebar-ring: #ffd866;
+  --toast-border: #5b595c;
+  --fi-stream-1: #ffd866;
+  --fi-stream-2: #78dce8;
+  --fi-stream-3: #a9dc76;
+  --fi-stream-4: #fc9867;
+  --fi-stream-5: #ab9df2;
+  --heatmap-accent: #ffd866;
+  --status-warn: #fc9867;
+  --event-default: #ffd866;
+  --event-today: #ff6188;
+  --heatmap-positive-low: #304228;
+  --heatmap-positive-high: #a9dc76;
+  --heatmap-negative-low: #4d2431;
+  --heatmap-negative-high: #ff6188;
+  --heatmap-blue-low: #213647;
+  --heatmap-blue-high: #78dce8;
+  --heatmap-label-dark: #221f22;
+  --heatmap-label-light: #fcfcfa;
+}
+
+[data-theme-preview="monokai-pro"] {
+  --font-sans: "Inter Variable", "Inter", "Rubik Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-serif:
+    "Merriweather", "Rubik Arabic", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono:
+    "JetBrains Mono", "Rubik Arabic", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
+  --radius: 0.625rem;
+  --background: #f9f8f5;
+  --foreground: #2d2a2e;
+  --card: #ffffff;
+  --primary: #996900;
+  --muted: #f2f0eb;
+  --muted-foreground: #625f64;
+  --success: #2a7a36;
+  --border: #e4e0d8;
+  --chart-1: #996900;
+  --chart-2: #0f728a;
+  --chart-3: #2a7a36;
+  --chart-4: #c95826;
+  --chart-5: #6d4cc2;
+  --investments: var(--gain);
+  --sidebar: #f2f0eb;
+  --sidebar-foreground: #2d2a2e;
+  --sidebar-accent: #f5edd6;
+  --sidebar-border: #e4e0d8;
+  --success-subtle: #eaf6ec;
+  --destructive-subtle: #fceaf0;
+}
+
+.dark [data-theme-preview="monokai-pro"] {
+  --background: #2d2a2e;
+  --foreground: #fcfcfa;
+  --card: #363338;
+  --primary: #ffd866;
+  --muted: #282529;
+  --muted-foreground: #a6a5a6;
+  --success: #a9dc76;
+  --success-subtle: #2b3823;
+  --destructive-subtle: #40212b;
+  --border: #49464b;
+  --chart-1: #ffd866;
+  --chart-2: #78dce8;
+  --chart-3: #a9dc76;
+  --chart-4: #fc9867;
+  --chart-5: #ab9df2;
+  --investments: var(--gain);
+  --sidebar: #221f22;
+  --sidebar-foreground: #f2f1ef;
+  --sidebar-accent: #39353a;
+  --sidebar-border: #383539;
+}
+
 :root[data-theme="monokai-violet"] {
   --radius: 0.625rem;
   --button-radius: 0.625rem;
@@ -2405,6 +2657,14 @@
   :root[data-theme="cyber"] [aria-current="page"] svg {
     color: var(--primary);
     filter: drop-shadow(0 0 5px color-mix(in srgb, var(--primary) 70%, transparent));
+  }
+
+  :root[data-theme="monokai-pro"] body {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :root[data-theme="monokai-pro"].dark [aria-current="page"] svg {
+    color: var(--primary);
   }
 
   :root[data-theme="monokai-violet"] body {

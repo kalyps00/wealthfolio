@@ -168,6 +168,6 @@ test("the committed themes are valid and the output is current", async () => {
   const themes = await generate({ check: true });
   assert.equal(themes[0].id, "signature");
   assert.equal(themes[1].id, "classic");
-  // [CUSTOM] Includes monokai-violet theme (+1 over upstream 8)
-  assert.equal(themes.length, 9);
+  // [CUSTOM] Includes monokai-pro and monokai-violet themes (+2 over upstream 8)
+  assert.equal(themes.length, 10);
 });
