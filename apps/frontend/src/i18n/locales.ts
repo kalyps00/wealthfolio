@@ -15,6 +15,8 @@ export const SUPPORTED_LOCALES = [
   { code: "ko", label: "한국어" },
   { code: "it", label: "Italiano" },
   { code: "ar", label: "العربية" },
+  // [CUSTOM] Polish UI language
+  { code: "pl", label: "Polski" },
 ] as const;
 
 export type LocaleCode = (typeof SUPPORTED_LOCALES)[number]["code"];

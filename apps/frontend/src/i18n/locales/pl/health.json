@@ -1,0 +1,387 @@
+{
+  "issues": {
+    "price_manual_valuation_missing": {
+      "title_one": "Brak ręcznej wyceny dla {{symbol}}",
+      "title_few": "Brak ręcznych wycen dla {{count}} pozycji",
+      "title_many": "Brak ręcznych wycen dla {{count}} pozycji",
+      "title_other": "Brak ręcznych wycen dla {{count}} pozycji",
+      "message": "Pozycje ręczne/własne wymagają ręcznej wyceny, zanim będą mogły zostać uwzględnione w wycenie wyników."
+    },
+    "price_manual_valuation_stale": {
+      "title_one": "Nieaktualna wycena dla {{name}}",
+      "title_few": "Nieaktualne wyceny dla {{count}} aktywów",
+      "title_many": "Nieaktualne wyceny dla {{count}} aktywów",
+      "title_other": "Nieaktualne wyceny dla {{count}} aktywów",
+      "message": "Niektóre ręcznie wyceniane aktywa nie były aktualizowane od ponad {{days}} dni, więc Twoja wartość netto może być nieaktualna."
+    },
+    "price_no_market_data": {
+      "title_one": "Brak danych rynkowych dla {{symbol}}",
+      "title_few": "Brak danych rynkowych dla {{count}} pozycji",
+      "title_many": "Brak danych rynkowych dla {{count}} pozycji",
+      "title_other": "Brak danych rynkowych dla {{count}} pozycji",
+      "message": "Nie udało się pobrać danych rynkowych dla części pozycji. Może to wynikać z nieprawidłowych symboli lub problemów po stronie dostawcy. Wartość portfela może być niedokładna."
+    },
+    "price_stale_outdated": {
+      "title_one": "Nieaktualna cena dla {{count}} pozycji",
+      "title_few": "Nieaktualne ceny dla {{count}} pozycji",
+      "title_many": "Nieaktualne ceny dla {{count}} pozycji",
+      "title_other": "Nieaktualne ceny dla {{count}} pozycji",
+      "message": "Ceny części pozycji nie były aktualizowane od ponad 3 dni. Wartość portfela może być niedokładna."
+    },
+    "price_update_needed": {
+      "title_one": "Wymagana aktualizacja ceny dla {{count}} pozycji",
+      "title_few": "Wymagana aktualizacja cen dla {{count}} pozycji",
+      "title_many": "Wymagana aktualizacja cen dla {{count}} pozycji",
+      "title_other": "Wymagana aktualizacja cen dla {{count}} pozycji",
+      "message": "Ceny części pozycji nie były ostatnio aktualizowane. Rozważ synchronizację cen."
+    },
+    "fx_missing": {
+      "title_one": "Brak kursu wymiany dla {{currency}}",
+      "title_few": "Brak kursów wymiany dla {{count}} walut",
+      "title_many": "Brak kursów wymiany dla {{count}} walut",
+      "title_other": "Brak kursów wymiany dla {{count}} walut",
+      "message": "Nie można przeliczyć części pozycji na walutę bazową. Ma to wpływ na całkowitą wartość portfela."
+    },
+    "fx_stale_error": {
+      "title_one": "Nieaktualny kurs wymiany",
+      "title_few": "Nieaktualne kursy wymiany dla {{count}} walut",
+      "title_many": "Nieaktualne kursy wymiany dla {{count}} walut",
+      "title_other": "Nieaktualne kursy wymiany dla {{count}} walut",
+      "message": "Niektóre kursy wymiany nie były aktualizowane od ponad 3 dni. Przeliczenia walut mogą być niedokładne."
+    },
+    "fx_stale_warning": {
+      "title_one": "Wymagana aktualizacja kursu wymiany",
+      "title_few": "Wymagana aktualizacja kursów wymiany dla {{count}} walut",
+      "title_many": "Wymagana aktualizacja kursów wymiany dla {{count}} walut",
+      "title_other": "Wymagana aktualizacja kursów wymiany dla {{count}} walut",
+      "message": "Niektóre kursy wymiany nie były ostatnio aktualizowane. Rozważ odświeżenie kursów."
+    },
+    "classification_missing_category": {
+      "title_one": "{{count}} pozycja wymaga przypisania kategorii",
+      "title_few": "{{count}} pozycje wymagają przypisania kategorii",
+      "title_many": "{{count}} pozycji wymaga przypisania kategorii",
+      "title_other": "{{count}} pozycji wymaga przypisania kategorii",
+      "message": "Część pozycji nie ma przypisanej taksonomii ({{taxonomy}}). Ma to wpływ na wykresy alokacji i analizy."
+    },
+    "classification_legacy_migration": {
+      "title_one": "{{count}} aktywo ma starsze dane klasyfikacji",
+      "title_few": "{{count}} aktywa mają starsze dane klasyfikacji",
+      "title_many": "{{count}} aktywów ma starsze dane klasyfikacji",
+      "title_other": "{{count}} aktywów ma starsze dane klasyfikacji",
+      "message": "Niektóre aktywa mają dane o sektorze/kraju w starym formacie. Przeprowadź migrację do nowego systemu taksonomii dla lepszego śledzenia alokacji."
+    },
+    "data_orphan_activity_account": {
+      "title_one": "Transakcja odwołuje się do brakującego konta",
+      "title_few": "{{count}} transakcje odwołują się do brakujących kont",
+      "title_many": "{{count}} transakcji odwołuje się do brakujących kont",
+      "title_other": "{{count}} transakcji odwołuje się do brakujących kont",
+      "message": "Niektóre transakcje wskazują na konta, które już nie istnieją. Może to powodować błędy w obliczeniach."
+    },
+    "data_orphan_activity_asset": {
+      "title_one": "Transakcja odwołuje się do brakującego aktywa",
+      "title_few": "{{count}} transakcje odwołują się do brakujących aktywów",
+      "title_many": "{{count}} transakcji odwołuje się do brakujących aktywów",
+      "title_other": "{{count}} transakcji odwołuje się do brakujących aktywów",
+      "message": "Niektóre transakcje wskazują na aktywa, które już nie istnieją. Może to powodować błędy w obliczeniach."
+    },
+    "data_negative_position": {
+      "title_one": "Pozycja ma ujemną ilość",
+      "title_few": "{{count}} pozycje mają ujemną ilość",
+      "title_many": "{{count}} pozycji ma ujemną ilość",
+      "title_other": "{{count}} pozycji ma ujemną ilość",
+      "message": "Niektóre pozycje wykazują ujemne ilości, co zwykle oznacza brakujące lub błędne transakcje."
+    },
+    "data_legacy_classification": {
+      "title_one": "{{count}} aktywo ma stare dane klasyfikacji",
+      "title_few": "{{count}} aktywa mają stare dane klasyfikacji",
+      "title_many": "{{count}} aktywów ma stare dane klasyfikacji",
+      "title_other": "{{count}} aktywów ma stare dane klasyfikacji",
+      "message": "Niektóre aktywa mają starsze dane o sektorze/kraju, które można zmigrować do nowego systemu klasyfikacji."
+    },
+    "data_negative_account_balance": {
+      "title_one": "Konto miało ujemne saldo",
+      "title_few": "{{count}} konta miały ujemne saldo",
+      "title_many": "{{count}} kont miało ujemne saldo",
+      "title_other": "{{count}} kont miało ujemne saldo",
+      "message": "Jedno lub więcej kont inwestycyjnych wykazuje w historii ujemną gotówkę lub ujemną wartość całkowitą, co może zniekształcać stopy zwrotu. Zwykle oznacza to zakup bez wcześniejszej wpłaty lub przelewu przychodzącego albo sprzedaż bez wcześniejszego zakupu."
+    },
+    "data_negative_cash_balance": {
+      "title_one": "Konto gotówkowe miało ujemne saldo",
+      "title_few": "{{count}} konta gotówkowe miały ujemne saldo",
+      "title_many": "{{count}} kont gotówkowych miało ujemne saldo",
+      "title_other": "{{count}} kont gotówkowych miało ujemne saldo",
+      "message": "Jedno lub więcej kont gotówkowych wykazuje w historii ujemne saldo. Może to być normalny debet bankowy lub brakujący wpis wpłaty."
+    },
+    "data_missing_lot_disposal_for_sell": {
+      "title_one": "Sprzedaż bez dopasowanego kosztu nabycia",
+      "title_few": "{{count}} sprzedaże bez dopasowanego kosztu nabycia",
+      "title_many": "{{count}} sprzedaży bez dopasowanego kosztu nabycia",
+      "title_other": "{{count}} sprzedaży bez dopasowanego kosztu nabycia",
+      "message": "Nie udało się dopasować sprzedaży do partii nabycia, dlatego zrealizowany zysk/strata i atrybucja wyników mogą być niepełne."
+    },
+    "data_missing_generated_valuation": {
+      "title_one": "Wygenerowana historia wycen jest niepełna",
+      "title_few": "Brakuje {{count}} wygenerowanych wierszy wyceny",
+      "title_many": "Brakuje {{count}} wygenerowanych wierszy wyceny",
+      "title_other": "Brakuje {{count}} wygenerowanych wierszy wyceny",
+      "message": "Część dat migawek pozycji nie ma wygenerowanych wierszy wyceny. Odbuduj historię konta po uzupełnieniu brakujących cen, wycen ręcznych lub kursów walut."
+    },
+    "data_incomplete_valuation_value": {
+      "title_one": "Cena lub wartość wymaga sprawdzenia",
+      "title_few": "{{count}} ceny lub wartości wymagają sprawdzenia",
+      "title_many": "{{count}} cen lub wartości wymaga sprawdzenia",
+      "title_other": "{{count}} cen lub wartości wymaga sprawdzenia",
+      "message": "Część pozycji nie miała ceny rynkowej w dniach, gdy były utrzymywane. Do czasu pojawienia się ceny pozycja wyceniana jest po koszcie nabycia; kontrakt opcyjny, pozycja bez kosztu lub bez kursu waluty dla kosztu jest pomijana, a powiązane stopy zwrotu są oznaczone jako niedostępne lub ograniczone. Sprawdź brakujące ceny lub ręczne wyceny."
+    },
+    "data_incomplete_valuation_basis": {
+      "title_one": "Pokrycie kosztu nabycia jest niepełne",
+      "title_few": "{{count}} pozycje mają niepełny koszt nabycia",
+      "title_many": "{{count}} pozycji ma niepełny koszt nabycia",
+      "title_other": "{{count}} pozycji ma niepełny koszt nabycia",
+      "message": "Część pozycji ma brakujący lub niepełny koszt nabycia. Wartość rynkowa może być nadal pokazywana, ale zysk/strata i stopy zwrotu oparte na koszcie mogą być niedostępne do czasu poprawienia powiązanych transakcji."
+    },
+    "data_unknown_performance_flow_source": {
+      "title_one": "Nieznana granica przepływu dla wyników",
+      "title_few": "{{count}} wiersze wyceny mają nieznaną klasyfikację przelewu",
+      "title_many": "{{count}} wierszy wyceny ma nieznaną klasyfikację przelewu",
+      "title_other": "{{count}} wierszy wyceny ma nieznaną klasyfikację przelewu",
+      "message": "Część wygenerowanych wierszy wyceny zawiera przelew lub przepływ, którego granica portfela jest nieznana. Sprawdź transakcje przelewów w tych datach i oznacz każdy przelew jako zewnętrzny lub powiąż go z pasującym kontem."
+    },
+    "account_unconfigured": {
+      "title_one": "{{count}} konto wymaga konfiguracji",
+      "title_few": "{{count}} konta wymagają konfiguracji",
+      "title_many": "{{count}} kont wymaga konfiguracji",
+      "title_other": "{{count}} kont wymaga konfiguracji",
+      "message_one": "Wybierz tryb śledzenia, aby rozpocząć synchronizację danych.",
+      "message_few": "Wybierz tryby śledzenia, aby rozpocząć synchronizację danych.",
+      "message_many": "Wybierz tryby śledzenia, aby rozpocząć synchronizację danych.",
+      "message_other": "Wybierz tryby śledzenia, aby rozpocząć synchronizację danych."
+    },
+    "account_timezone_missing": {
+      "title": "Strefa czasowa nie jest skonfigurowana",
+      "message": "Ustaw strefę czasową w Ustawieniach ogólnych, aby daty odpowiadały Twoim ustawieniom regionalnym."
+    },
+    "account_timezone_invalid": {
+      "title": "Skonfigurowana strefa czasowa jest nieprawidłowa",
+      "message": "Skonfigurowana strefa czasowa „{{timezone}}” jest nieprawidłowa. Zaktualizuj ją w Ustawieniach ogólnych."
+    },
+    "account_timezone_mismatch": {
+      "title": "Strefy czasowe przeglądarki i aplikacji różnią się",
+      "message": "Skonfigurowana strefa czasowa to „{{configured}}”, a przeglądarki – „{{browser}}”. Daty używają skonfigurowanej strefy czasowej."
+    },
+    "quote_sync_error": {
+      "title_one": "Synchronizacja notowań nie powiodła się dla {{symbol}}",
+      "title_few": "Synchronizacja notowań nie powiodła się dla {{count}} aktywów",
+      "title_many": "Synchronizacja notowań nie powiodła się dla {{count}} aktywów",
+      "title_other": "Synchronizacja notowań nie powiodła się dla {{count}} aktywów",
+      "message": "Dla tych aktywów wielokrotnie nie udało się zsynchronizować cen. Sprawdź symbole lub ustawienia dostawcy danych."
+    },
+    "quote_sync_warning": {
+      "title_one": "Problemy z synchronizacją dla {{symbol}}",
+      "title_few": "Problemy z synchronizacją dla {{count}} aktywów",
+      "title_many": "Problemy z synchronizacją dla {{count}} aktywów",
+      "title_other": "Problemy z synchronizacją dla {{count}} aktywów",
+      "message": "Niektóre aktywa mają problemy z synchronizacją cen. Może to rozwiązać się automatycznie."
+    },
+    "transfer_incomplete": {
+      "title_one": "Wykryto niekompletny przelew",
+      "title_few": "Wykryto {{count}} niekompletne przelewy",
+      "title_many": "Wykryto {{count}} niekompletnych przelewów",
+      "title_other": "Wykryto {{count}} niekompletnych przelewów",
+      "message": "Przelew nie jest sparowany lub brakuje jego drugiej strony, dlatego został potraktowany jako zewnętrzny i może zniekształcać stopy zwrotu. Sparuj go z pasującym przelewem lub oznacz jako zewnętrzny, jeśli tak powinno być."
+    },
+    "data_stale_projection": {
+      "title_one": "Historia konta jest nieaktualna",
+      "title_few": "Historie {{count}} kont są nieaktualne",
+      "title_many": "Historie {{count}} kont są nieaktualne",
+      "title_other": "Historie {{count}} kont są nieaktualne",
+      "message": "Transakcje, ceny lub ustawienia zmieniły się po ostatnim przeliczeniu historii tych kont. Odbuduj je, aby wartości i stopy zwrotu odzwierciedlały aktualne dane."
+    },
+    "data_rejected_activity": {
+      "title_one": "Nie udało się zastosować transakcji",
+      "title_few": "Nie udało się zastosować {{count}} transakcji",
+      "title_many": "Nie udało się zastosować {{count}} transakcji",
+      "title_other": "Nie udało się zastosować {{count}} transakcji",
+      "message": "Tych transakcji nie można zastosować w zapisanej postaci (np. brakuje kursu waluty albo otworzyłyby lub zamknęły pozycję krótką bez odpowiedniego oznaczenia), więc zostały pominięte w saldach, pozycjach i stopach zwrotu. Sprawdź je."
+    },
+    "data_oversold_activity": {
+      "title_one": "Transakcja sprzedaje więcej niż było w posiadaniu",
+      "title_few": "{{count}} transakcje sprzedają więcej niż było w posiadaniu",
+      "title_many": "{{count}} transakcji sprzedaje więcej niż było w posiadaniu",
+      "title_other": "{{count}} transakcji sprzedaje więcej niż było w posiadaniu",
+      "message": "Te transakcje sprzedają lub przenoszą więcej jednostek, niż konto posiadało w danym momencie. Usunięto tylko posiadane jednostki, a pozostała część nie ma kosztu nabycia. Sprawdź, czy nie brakuje zakupu lub przelewu przychodzącego."
+    },
+    "data_missing_activity_amount": {
+      "title_one": "Transakcja nie ma kwoty",
+      "title_few": "{{count}} transakcje nie mają kwoty",
+      "title_many": "{{count}} transakcji nie ma kwoty",
+      "title_other": "{{count}} transakcji nie ma kwoty",
+      "message": "Te transakcje nie mają kwoty, więc nie zmieniły salda gotówkowego. Dodaj kwotę, jeśli nastąpił przepływ gotówki."
+    },
+    "fx_conflicting_rates": {
+      "title_one": "Kursy wymiany dla {{from}} i {{to}} są sprzeczne",
+      "title_few": "Kursy wymiany są sprzeczne dla {{count}} par walutowych",
+      "title_many": "Kursy wymiany są sprzeczne dla {{count}} par walutowych",
+      "title_other": "Kursy wymiany są sprzeczne dla {{count}} par walutowych",
+      "message": "Kursy zostały zapisane w obu kierunkach dla tych samych dni i nie są ze sobą zgodne. Każdy kierunek jest używany zgodnie z zapisem, więc przeliczenie w jedną stronę i z powrotem daje inną kwotę. Popraw lub usuń błędne kursy."
+    },
+    "option_expiry_without_contract": {
+      "title_one": "Wygaśnięcie opcji nie jest powiązane z kontraktem",
+      "title_few": "{{count}} wygaśnięcia opcji nie są powiązane z kontraktami",
+      "title_many": "{{count}} wygaśnięć opcji nie jest powiązanych z kontraktami",
+      "title_other": "{{count}} wygaśnięć opcji nie jest powiązanych z kontraktami",
+      "message": "Te wygaśnięcia opcji wskazują na akcję bazową zamiast na kontrakt opcyjny, więc kontrakt pozostaje otwarty, a jego zysk lub strata nie są rejestrowane. Powiąż każde wygaśnięcie z kontraktem, który wygasł."
+    }
+  },
+  "page": {
+    "heading": "Stan danych",
+    "text": "Wykrywaj i rozwiązuj problemy z jakością danych"
+  },
+  "severity": {
+    "info": "Informacja",
+    "warning": "Ostrzeżenie",
+    "error": "Błąd",
+    "critical": "Krytyczny"
+  },
+  "category": {
+    "prices": "Ceny",
+    "fxRates": "Kursy walut",
+    "categories": "Kategorie",
+    "data": "Dane",
+    "accounts": "Konta",
+    "settings": "Ustawienia"
+  },
+  "actions": {
+    "fix": "Napraw",
+    "clear": "Wyczyść",
+    "sync_prices": "Synchronizuj ceny",
+    "fetch_fx": "Pobierz kursy walut",
+    "migrate_classifications": "Migruj klasyfikacje",
+    "migrate_legacy_classifications": "Rozpocznij migrację",
+    "retry_sync": "Ponów synchronizację",
+    "to_holdings": "Zobacz pozycje",
+    "to_activities": "Zobacz transakcje",
+    "to_accounts": "Zobacz konta",
+    "to_taxonomies": "Zobacz klasyfikacje",
+    "to_market_data": "Zobacz dane rynkowe",
+    "to_general_settings": "Otwórz Ustawienia ogólne",
+    "to_connect": "Skonfiguruj konta",
+    "review_transfers": "Sprawdź przelewy",
+    "rebuild_account_history": "Odbuduj historię",
+    "add_price": "Dodaj cenę",
+    "update_cost_basis": "Zaktualizuj koszt nabycia",
+    "update_value": "Zaktualizuj wartość",
+    "review_transaction": "Sprawdź transakcję",
+    "review_entry": "Sprawdź wpis",
+    "match_option_expiry_contracts": "Użyj dopasowanych kontraktów",
+    "undo": "Cofnij",
+    "restore": "Przywróć"
+  },
+  "updatedAt": "Zaktualizowano {{time}}",
+  "healthy": {
+    "title": "Twoje dane wyglądają świetnie",
+    "description": "Nie znaleziono problemów. Dane portfela są spójne i aktualne."
+  },
+  "loadError": {
+    "title": "Nie udało się załadować stanu danych",
+    "retry": "Ponów"
+  },
+  "sheet": {
+    "groupedPriceMessage": "Wealthfolio używa przeniesionych cen z poprzednich dni dla tych dat. Pobierz ponownie lub dodaj ceny dla faktycznych dni sesyjnych; ukryj problem, jeśli były to dni wolne lub świąteczne.",
+    "pricesByInvestment": "Ceny według inwestycji",
+    "pricesByInvestmentHint": "Otwórz inwestycję, aby pobrać ponownie lub dodać ceny. Jeśli były to dni wolne lub świąteczne, ukryj problem.",
+    "priceHistoryNeedsReview": "Historia cen wymaga sprawdzenia",
+    "missingTradingDay_one": "1 brakujący dzień sesyjny: {{dates}}",
+    "missingTradingDay_few": "{{count}} brakujące dni sesyjne: {{dates}}",
+    "missingTradingDay_many": "{{count}} brakujących dni sesyjnych: {{dates}}",
+    "missingTradingDay_other": "{{count}} brakujących dni sesyjnych: {{dates}}",
+    "dateRange": "od {{from}} do {{to}}",
+    "priceIssueSummary": "{{diagnosticCount}} {{dateWord}} cen dla {{assetCount}} {{assetWord}}",
+    "priceDate_one": "data",
+    "priceDate_few": "daty",
+    "priceDate_many": "dat",
+    "priceDate_other": "dat",
+    "investment_one": "inwestycji",
+    "investment_few": "inwestycji",
+    "investment_many": "inwestycji",
+    "investment_other": "inwestycji"
+  },
+  "detail": {
+    "categories": {
+      "priceStaleness": {
+        "label": "Aktualność cen",
+        "description": "Ceny rynkowe są nieaktualne i wymagają odświeżenia. Może to wpływać na dokładność wyceny portfela."
+      },
+      "fxIntegrity": {
+        "label": "Kursy walut",
+        "description": "Brakujące lub nieaktualne kursy wymiany walut. Może to wpływać na obliczenia dla portfela wielowalutowego."
+      },
+      "classification": {
+        "label": "Klasyfikacja",
+        "description": "Aktywom brakuje kategorii lub klasyfikacji. Ma to wpływ na podziały portfela i analizę alokacji."
+      },
+      "dataConsistency": {
+        "label": "Spójność danych",
+        "description": "Wykryto niespójności w danych portfela. Może to powodować niedokładne raporty lub obliczenia."
+      },
+      "accountConfiguration": {
+        "label": "Konfiguracja kont",
+        "description": "Niektóre konta wymagają konfiguracji przed synchronizacją danych. Ustaw tryb śledzenia, aby rozpocząć import danych."
+      },
+      "settingsConfiguration": {
+        "label": "Ustawienia",
+        "description": "Niektóre ustawienia aplikacji wymagają uwagi, aby zapewnić prawidłową interpretację danych."
+      },
+      "timezoneMissing": {
+        "label": "Ustawienia strefy czasowej",
+        "description": "Strefa czasowa aplikacji nie jest skonfigurowana. Dopóki jej nie ustawisz, wyświetlane daty mogą nie odpowiadać Twoim ustawieniom regionalnym."
+      },
+      "timezoneInvalid": {
+        "label": "Ustawienia strefy czasowej",
+        "description": "Skonfigurowana strefa czasowa jest nieprawidłowa. Zaktualizuj ją w Ustawieniach ogólnych, aby przywrócić spójną obsługę dat."
+      },
+      "timezoneMismatch": {
+        "label": "Ustawienia strefy czasowej",
+        "description": "Strefa czasowa przeglądarki różni się od skonfigurowanej strefy czasowej aplikacji. Daty w portfelu używają skonfigurowanej strefy czasowej."
+      }
+    },
+    "affectedItems": "Dotknięte elementy ({{count}})",
+    "impact": "Wpływ",
+    "affectedItemsCount": "Dotknięte elementy",
+    "portfolioImpact": "Wpływ na portfel",
+    "details": "Szczegóły",
+    "aboutThisIssue": "O tym problemie",
+    "dismiss": "Ukryj",
+    "dismissConfirm": {
+      "title": "Ukryć ten problem?",
+      "message": "Spowoduje to ukrycie problemu w Centrum stanu danych. Pojawi się ponownie, jeśli zmienią się powiązane dane.",
+      "pendingText": "Ukrywanie..."
+    },
+    "affectedItems_one": "Dotknięty element ({{count}})",
+    "affectedItems_few": "Dotknięte elementy ({{count}})",
+    "affectedItems_many": "Dotknięte elementy ({{count}})",
+    "affectedItems_other": "Dotknięte elementy ({{count}})"
+  },
+  "activityReasons": {
+    "activity_id": "Transakcja: {{id}}",
+    "missing_fx_rate": "Brak kursu wymiany z {{from}} na {{to}} dla dnia {{date}}.",
+    "close_buy_without_short_position": "Ten zakup jest oznaczony jako zamknięcie pozycji w {{asset}}, ale nie ma otwartej pozycji krótkiej do zamknięcia.",
+    "sell_short_intent_required": "Ta sprzedaż zwiększyłaby pozycję krótką w {{asset}}. Oznacz ją jako krótką sprzedaż (Sell Short).",
+    "conversion_insufficient_holdings": "Ta konwersja wymaga {{requested}} jednostek {{asset}}, ale konto posiada tylko {{held}}.",
+    "conversion_currency_mismatch": "{{fromAsset}} jest utrzymywane w walucie {{fromCurrency}}, a {{toAsset}} w {{toCurrency}}. Konwersja musi zachować tę samą walutę.",
+    "return_of_capital_amount_required": "Wpisz kwotę dla tego zwrotu kapitału.",
+    "sell_without_position": "Brak pozycji w {{asset}} do sprzedaży. Zastosowano jedynie efekt gotówkowy.",
+    "insufficient_quantity": "Ta transakcja usuwa {{requested}} jednostek {{asset}}, ale w posiadaniu było tylko {{held}}. Pozostałe {{excess}} jednostek nie ma kosztu nabycia.",
+    "missing_final_cash": "Ta zaksięgowana transakcja nie ma końcowej kwoty gotówkowej, więc nie zmieniła salda gotówkowego.",
+    "option_expiry_not_option": "To wygaśnięcie opcji wskazuje na {{asset}}, które nie jest kontraktem opcyjnym, więc nic nie zmieniło. Powiąż je z kontraktem, który wygasł."
+  },
+  "dismissed": {
+    "filter": "Ukryte",
+    "note": "Ten problem został przez Ciebie ukryty. Powróci, jeśli jego dane ulegną zmianie.",
+    "noOpenTitle": "Brak otwartych problemów",
+    "show_one": "Pokaż {{count}} ukryty problem",
+    "show_few": "Pokaż {{count}} ukryte problemy",
+    "show_many": "Pokaż {{count}} ukrytych problemów",
+    "show_other": "Pokaż {{count}} ukrytych problemów"
+  }
+}

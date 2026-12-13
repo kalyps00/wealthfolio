@@ -1,0 +1,376 @@
+{
+  "opensInBrowser": "Otwiera się w przeglądarce",
+  "page": {
+    "title": "Synchronizacja i połączenia",
+    "subtitle": "Twoje urządzenia w jednym miejscu.",
+    "subtitleWithBrokers": "Twoi brokerzy i urządzenia w jednym miejscu.",
+    "brokerages": "Brokerzy",
+    "devices": "Urządzenia",
+    "recentActivity": "Ostatnia aktywność",
+    "manage": "Zarządzaj",
+    "timeAgo": "{{time}} temu",
+    "noBrokeragesConnected": "Brak połączonych brokerów",
+    "noBrokeragesDescription": "Połącz konto maklerskie, aby rozpocząć synchronizację kont.",
+    "noDevicesSyncing": "Żadne urządzenia jeszcze nie synchronizują",
+    "noDevicesDescription": "Skonfiguruj synchronizację urządzeń w ustawieniach, aby utrzymywać dane zsynchronizowane między urządzeniami.",
+    "noActivity": "Brak aktywności",
+    "noActivityDescription": "Aktualizacje pojawią się tutaj po rozpoczęciu synchronizacji danych.",
+    "showMore_one": "Pokaż {{count}} więcej",
+    "showMore_few": "Pokaż {{count}} więcej",
+    "showMore_many": "Pokaż {{count}} więcej",
+    "showMore_other": "Pokaż {{count}} więcej",
+    "showLess": "Pokaż mniej"
+  },
+  "emptyState": {
+    "optional": "Opcjonalne",
+    "subtitle": "Automatycznie synchronizuj swoje konta maklerskie, zachowując prywatność danych.",
+    "getStarted": "Rozpocznij z Connect",
+    "loginToAccount": "Zaloguj się na swoje konto",
+    "learnMore": "Dowiedz się więcej o Connect",
+    "features": {
+      "brokerageSync": {
+        "title": "Połączone konta",
+        "description": "Automatycznie synchronizuj transakcje ze swoich kont maklerskich."
+      },
+      "deviceSync": {
+        "title": "Synchronizacja urządzeń i kopie zapasowe",
+        "description": "Szyfrowana end-to-end synchronizacja i automatyczne kopie zapasowe w chmurze."
+      },
+      "householdView": {
+        "title": "Portfele rodzinne",
+        "description": "Wspólny widok inwestycji Twojej rodziny."
+      }
+    }
+  },
+  "flow": {
+    "aggregatorExample": "(np. SnapTrade)",
+    "yourDevice": "Twoje urządzenie",
+    "localDatabase": "Lokalna baza danych",
+    "dataStaysHere": "Dane zostają tutaj",
+    "aggregators": "Agregatory",
+    "brokerages": "Brokerzy",
+    "banks": "Banki",
+    "crypto": "Krypto"
+  },
+  "account": {
+    "userAvatar": "Awatar użytkownika",
+    "userFallback": "Użytkownik",
+    "active": "Aktywne",
+    "signOut": "Wyloguj się",
+    "signOutTitle": "Wylogować się z Wealthfolio Connect?",
+    "signOutMessage": "Będziesz musiał zalogować się ponownie, aby uzyskać dostęp do zsynchronizowanych kont maklerskich. Twoje lokalne dane pozostaną nienaruszone.",
+    "signOutConfirm": "Wyloguj się",
+    "signingOut": "Wylogowywanie..."
+  },
+  "accounts": {
+    "title": "Konta",
+    "manage": "Zarządzaj kontami",
+    "accountFallback": "Konto",
+    "platformFallback": "Platforma",
+    "brokerFallback": "Broker",
+    "paper": "Demo",
+    "shared": "Udostępnione",
+    "sharedBy": "Udostępnione przez {{name}}",
+    "syncEnabled": "Synchronizacja włączona",
+    "excludedFromSync": "Wykluczone z synchronizacji",
+    "noDataYet": "Brak danych",
+    "dataAsOf": "Dane na dzień {{date}}",
+    "emptyTitle": "Brak zsynchronizowanych kont",
+    "emptyDescription": "Połącz brokera, aby rozpocząć synchronizację kont.",
+    "needsSetup": "Wymaga konfiguracji"
+  },
+  "connections": {
+    "title": "Połączenia z brokerami",
+    "manage": "Zarządzaj połączeniami",
+    "empty": "Brak połączeń z brokerami",
+    "connectBroker": "Połącz brokera",
+    "unknownBroker": "Nieznany broker",
+    "unknown": "Nieznany",
+    "connected": "Połączono",
+    "disconnected": "Rozłączono",
+    "reconnect": "Połącz ponownie",
+    "noAccountsFound": "Nie znaleziono kont",
+    "allAccountsExcluded": "Wszystkie konta wykluczone",
+    "accountsSyncing_one": "{{count}} konto jest synchronizowane",
+    "accountsSyncing_few": "{{count}} konta są synchronizowane",
+    "accountsSyncing_many": "{{count}} kont jest synchronizowanych",
+    "accountsSyncing_other": "{{count}} kont jest synchronizowanych",
+    "partialSyncing_one": "{{syncing}} z {{total}} kont synchronizowanych · {{excluded}} konto wykluczone",
+    "partialSyncing_few": "{{syncing}} z {{total}} kont synchronizowanych · {{excluded}} konta wykluczone",
+    "partialSyncing_many": "{{syncing}} z {{total}} kont synchronizowanych · {{excluded}} kont wykluczonych",
+    "partialSyncing_other": "{{syncing}} z {{total}} kont synchronizowanych · {{excluded}} kont wykluczonych",
+    "accountCount_one": "{{count}} konto",
+    "accountCount_few": "{{count}} konta",
+    "accountCount_many": "{{count}} kont",
+    "accountCount_other": "{{count}} kont",
+    "excludedCount_one": "{{count}} wykluczone",
+    "excludedCount_few": "{{count}} wykluczone",
+    "excludedCount_many": "{{count}} wykluczonych",
+    "excludedCount_other": "{{count}} wykluczonych"
+  },
+  "sync": {
+    "syncNow": "Synchronizuj teraz",
+    "sync": "Synchronizuj",
+    "syncAll": "Synchronizuj wszystko",
+    "syncingShort": "Synchronizacja...",
+    "statusTitle": "Status synchronizacji",
+    "syncingBrokerData": "Synchronizowanie danych brokera...",
+    "startFailed": "Nie udało się rozpocząć synchronizacji: {{error}}",
+    "needAttention_one": "{{count}} konto wymaga uwagi",
+    "needAttention_few": "{{count}} konta wymagają uwagi",
+    "needAttention_many": "{{count}} kont wymaga uwagi",
+    "needAttention_other": "{{count}} kont wymaga uwagi"
+  },
+  "status": {
+    "upToDate": "Aktualne",
+    "syncing": "Synchronizacja",
+    "syncingEllipsis": "Synchronizacja...",
+    "needsReview": "Wymaga sprawdzenia",
+    "failed": "Niepowodzenie",
+    "notConnected": "Niepołączono",
+    "lastSynced": "Ostatnia synchronizacja {{time}}",
+    "neverSynced": "Nigdy nie synchronizowano"
+  },
+  "runStatus": {
+    "running": "W trakcie",
+    "applied": "Zastosowano",
+    "needsReview": "Wymaga sprawdzenia",
+    "failed": "Niepowodzenie",
+    "cancelled": "Anulowano"
+  },
+  "syncRuns": {
+    "title": "Ostatnie przebiegi synchronizacji",
+    "empty": "Brak przebiegów synchronizacji.",
+    "warningsCount_one": "{{count}} ostrzeżenie",
+    "warningsCount_few": "{{count}} ostrzeżenia",
+    "warningsCount_many": "{{count}} ostrzeżeń",
+    "warningsCount_other": "{{count}} ostrzeżeń",
+    "fetched": "Pobrano",
+    "inserted": "Dodano",
+    "updated": "Zaktualizowano",
+    "skipped": "Pominięto",
+    "warningsLabel": "Ostrzeżenia:",
+    "andMore": "... i jeszcze {{count}}",
+    "reviewActivities": "Sprawdź transakcje",
+    "duration": "Czas trwania:",
+    "inProgress": "W trakcie...",
+    "andMore_one": "... i jeszcze {{count}}",
+    "andMore_few": "... i jeszcze {{count}}",
+    "andMore_many": "... i jeszcze {{count}}",
+    "andMore_other": "... i jeszcze {{count}}"
+  },
+  "syncHistory": {
+    "title": "Historia synchronizacji",
+    "success": "Sukces",
+    "review": "Do sprawdzenia",
+    "emptyTitle": "Brak przebiegów synchronizacji",
+    "emptyDescription": "Historia synchronizacji pojawi się tutaj po pierwszej synchronizacji",
+    "runCount_one": "{{count}} przebieg",
+    "runCount_few": "{{count}} przebiegi",
+    "runCount_many": "{{count}} przebiegów",
+    "runCount_other": "{{count}} przebiegów",
+    "loadMore": "Załaduj więcej",
+    "lessThanOneSecond": "<1s",
+    "new": "nowe",
+    "updated": "zaktualizowane",
+    "skipped": "pominięte",
+    "warningsCount_one": "{{count}} ostrzeżenie",
+    "warningsCount_few": "{{count}} ostrzeżenia",
+    "warningsCount_many": "{{count}} ostrzeżeń",
+    "warningsCount_other": "{{count}} ostrzeżeń",
+    "andMore": "+{{count}} więcej",
+    "andMore_one": "+{{count}} więcej",
+    "andMore_few": "+{{count}} więcej",
+    "andMore_many": "+{{count}} więcej",
+    "andMore_other": "+{{count}} więcej"
+  },
+  "activity": {
+    "syncingData": "Synchronizowanie danych...",
+    "somethingWentWrong": "Coś poszło nie tak",
+    "upToDate": "Wszystko jest aktualne",
+    "itemsNeedReview_one": "{{count}} element wymaga sprawdzenia",
+    "itemsNeedReview_few": "{{count}} elementy wymagają sprawdzenia",
+    "itemsNeedReview_many": "{{count}} elementów wymaga sprawdzenia",
+    "itemsNeedReview_other": "{{count}} elementów wymaga sprawdzenia",
+    "newItems": {
+      "transaction_one": "{{count}} nowa transakcja",
+      "transaction_few": "{{count}} nowe transakcje",
+      "transaction_many": "{{count}} nowych transakcji",
+      "transaction_other": "{{count}} nowych transakcji",
+      "position_one": "{{count}} nowa pozycja",
+      "position_few": "{{count}} nowe pozycje",
+      "position_many": "{{count}} nowych pozycji",
+      "position_other": "{{count}} nowych pozycji"
+    },
+    "updatedItems": {
+      "transaction_one": "Zaktualizowano {{count}} transakcję",
+      "transaction_few": "Zaktualizowano {{count}} transakcje",
+      "transaction_many": "Zaktualizowano {{count}} transakcji",
+      "transaction_other": "Zaktualizowano {{count}} transakcji",
+      "position_one": "Zaktualizowano {{count}} pozycję",
+      "position_few": "Zaktualizowano {{count}} pozycje",
+      "position_many": "Zaktualizowano {{count}} pozycji",
+      "position_other": "Zaktualizowano {{count}} pozycji"
+    },
+    "removedItems": {
+      "transaction_one": "Usunięto {{count}} transakcję",
+      "transaction_few": "Usunięto {{count}} transakcje",
+      "transaction_many": "Usunięto {{count}} transakcji",
+      "transaction_other": "Usunięto {{count}} transakcji",
+      "position_one": "Usunięto {{count}} pozycję",
+      "position_few": "Usunięto {{count}} pozycje",
+      "position_many": "Usunięto {{count}} pozycji",
+      "position_other": "Usunięto {{count}} pozycji"
+    }
+  },
+  "attention": {
+    "title": "Synchronizacja z brokerem wymaga uwagi",
+    "description_one": "{{count}} konto wymaga ponowienia lub sprawdzenia u brokera.",
+    "description_few": "{{count}} konta wymagają ponowienia lub sprawdzenia u brokera.",
+    "description_many": "{{count}} kont wymaga ponowienia lub sprawdzenia u brokera.",
+    "description_other": "{{count}} kont wymaga ponowienia lub sprawdzenia u brokera.",
+    "heading": "Wymaga uwagi",
+    "connectionLost": "Utracono połączenie",
+    "accountsNotSyncing_one": "{{count}} konto nie synchronizuje się",
+    "accountsNotSyncing_few": "{{count}} konta nie synchronizują się",
+    "accountsNotSyncing_many": "{{count}} kont nie synchronizuje się",
+    "accountsNotSyncing_other": "{{count}} kont nie synchronizuje się",
+    "syncFailed": "Ostatnia synchronizacja nie powiodła się"
+  },
+  "setup": {
+    "newAccountsTitle": "Nowe konta wymagają konfiguracji",
+    "newAccountsDescription_one": "{{count}} konto wymaga szybkiej konfiguracji przed rozpoczęciem synchronizacji.",
+    "newAccountsDescription_few": "{{count}} konta wymagają szybkiej konfiguracji przed rozpoczęciem synchronizacji.",
+    "newAccountsDescription_many": "{{count}} kont wymaga szybkiej konfiguracji przed rozpoczęciem synchronizacji.",
+    "newAccountsDescription_other": "{{count}} kont wymaga szybkiej konfiguracji przed rozpoczęciem synchronizacji.",
+    "reviewAccounts": "Sprawdź konta",
+    "setUp": "Skonfiguruj"
+  },
+  "devices": {
+    "thisDevice": "To urządzenie",
+    "activeNow": "Aktywne teraz",
+    "lastSeen": "Ostatnio widziane {{time}}",
+    "online": "Online",
+    "never": "Nigdy",
+    "showInactive_one": "Pokaż {{count}} nieaktywne urządzenie",
+    "showInactive_few": "Pokaż {{count}} nieaktywne urządzenia",
+    "showInactive_many": "Pokaż {{count}} nieaktywnych urządzeń",
+    "showInactive_other": "Pokaż {{count}} nieaktywnych urządzeń",
+    "hideInactive": "Ukryj nieaktywne urządzenia",
+    "platforms": {
+      "server": "Serwer",
+      "web": "Przeglądarka"
+    }
+  },
+  "deviceStatus": {
+    "syncError": "Błąd synchronizacji",
+    "syncPaused": "Synchronizacja wstrzymana",
+    "upToDate": "Aktualne",
+    "syncing": "Synchronizacja"
+  },
+  "serviceUnavailable": {
+    "title": "Usługa chwilowo niedostępna",
+    "description": "Mamy problem z połączeniem z Wealthfolio Connect. Zazwyczaj jest to tymczasowe i powinno wkrótce ustąpić.",
+    "retrying": "Ponawianie...",
+    "tryAgain": "Spróbuj ponownie"
+  },
+  "upgrade": {
+    "title": "Ulepsz plan, aby synchronizować konta maklerskie",
+    "description": "Połącz konta maklerskie, aby automatycznie synchronizować portfel.",
+    "button": "Ulepsz plan"
+  },
+  "privacy": {
+    "footnote": "Wealthfolio Connect nie przechowuje danych logowania do brokerów ani Twoich danych finansowych. Wszystko synchronizuje się bezpiecznie przez agregator do Twojej lokalnej bazy danych. Synchronizacja urządzeń używa szyfrowania end-to-end. <privacyLink>Dowiedz się więcej</privacyLink>"
+  },
+  "providers": {
+    "continueWithGoogle": "Kontynuuj z Google",
+    "continueWithApple": "Kontynuuj z Apple",
+    "continueWithEmail": "Kontynuuj z adresem e-mail",
+    "lastUsed": "Ostatnio używane"
+  },
+  "subscription": {
+    "copySupportEmail": "Kopiuj e-mail wsparcia",
+    "syncPausedTooltip": "Synchronizacja wstrzymana — wymagana aktywna subskrypcja",
+    "syncPausedTitle": "Synchronizacja jest wstrzymana",
+    "syncPausedDescription": "Do synchronizacji wymagana jest aktywna subskrypcja. Twoje lokalne dane i oczekujące zmiany są zachowane.",
+    "comingSoon": "Wkrótce",
+    "getStarted": "Rozpocznij",
+    "perMonthShort": "mies.",
+    "perYearShort": "rok",
+    "savings": "Oszczędź {{percent}}% względem miesięcznego",
+    "choosePlan": "Wybierz plan",
+    "choosePlanDescription": "Wykup subskrypcję, aby odblokować synchronizację z brokerami i funkcje chmurowe.",
+    "monthly": "Miesięczny",
+    "yearly": "Roczny",
+    "monthlyBilling": "Rozliczenie miesięczne",
+    "yearlyBilling": "Rozliczenie roczne",
+    "alreadySubscribed": "Masz już subskrypcję?",
+    "connectionIssueTitle": "Problem z połączeniem",
+    "connectionIssueDescription": "Mamy problem z połączeniem z Twoim kontem. Może się tak zdarzyć, jeśli sesja wygasła.",
+    "unableToLoadTitle": "Nie można załadować planów",
+    "unableToLoadDescription": "Nie udało się teraz pobrać planów subskrypcji. Zazwyczaj jest to problem tymczasowy.",
+    "contactSupport": "Skontaktuj się z pomocą",
+    "emailCopied": "Adres e-mail skopiowany do schowka",
+    "reconnecting": "Ponowne łączenie...",
+    "reconnect": "Połącz ponownie",
+    "refreshPage": "Odśwież stronę"
+  },
+  "authCallback": {
+    "processing": "Przetwarzanie uwierzytelniania...",
+    "completing": "Kończenie logowania..."
+  },
+  "authErrors": {
+    "noSessionReturned": "Nie zwrócono sesji po zakończeniu logowania.",
+    "completeSignInFailed": "Nie udało się dokończyć logowania",
+    "signInFailed": "Logowanie nie powiodło się",
+    "signUpFailed": "Rejestracja nie powiodła się",
+    "confirmEmail": "Sprawdź swoją skrzynkę e-mail, aby potwierdzić konto.",
+    "oauthFailed": "Logowanie OAuth nie powiodło się",
+    "magicLinkFailed": "Nie udało się wysłać linku logowania",
+    "invalidVerificationCode": "Nieprawidłowy kod weryfikacyjny",
+    "signOutFailed": "Wylogowanie nie powiodło się",
+    "fetchUserInfoFailed": "Nie udało się pobrać informacji o użytkowniku"
+  },
+  "newAccounts": {
+    "title": "Znaleziono nowe konta",
+    "description": "Wybierz sposób śledzenia każdego konta. Możesz to zmienić później.",
+    "trackingInfo": "Tryb <strong>Transakcje</strong> śledzi każdą transakcję, zapewniając pełną analitykę wyników. Tryb <strong>Pozycje</strong> importuje tylko migawki z ograniczonymi wskaźnikami. <docsLink>Dowiedz się więcej</docsLink>",
+    "accountName": "Nazwa konta",
+    "group": "Grupa (opcjonalnie)",
+    "groupPlaceholder": "np. Emerytalne",
+    "trackingMode": "Tryb śledzenia",
+    "transactions": "Transakcje",
+    "transactionsDescription": "Pełna analityka wyników",
+    "holdings": "Pozycje",
+    "holdingsDescription": "Tylko migawki",
+    "holdingsWarning": "Wskaźniki wyników będą ograniczone bez historii transakcji.",
+    "notNow": "Nie teraz",
+    "saving": "Zapisywanie...",
+    "saveAndSync": "Zapisz i synchronizuj",
+    "configured": "Konta skonfigurowane",
+    "configuredDescription": "Rozpoczynanie synchronizacji z wybranymi ustawieniami...",
+    "saveFailed": "Nie udało się zapisać kont"
+  },
+  "errors": {
+    "unknown": "Nieznany błąd"
+  },
+  "session": {
+    "restoring": "Przywracanie Connect…",
+    "unavailable": "Connect jest chwilowo niedostępny",
+    "localAvailable": "Twój lokalny portfel jest dostępny. Spróbuj ponownie, aby połączyć się na nowo."
+  },
+  "rebind": {
+    "title": "Zmienić połączenie Connect dla tego profilu?",
+    "description": "Łączysz inne konto lub gospodarstwo domowe. Lokalne dane portfela zostaną zachowane, ale istniejące powiązania z brokerami oraz konfiguracja synchronizacji urządzeń zostaną usunięte. Nowe konto będzie mogło dodawać dane maklerskie do tego profilu. Skonfiguruj ponownie synchronizację urządzeń, gdy będziesz gotowy. Użyj nowego profilu, jeśli chcesz zachować dane osobno.",
+    "cancel": "Anuluj",
+    "confirm": "Zmień połączenie"
+  },
+  "syncMessages": {
+    "runFailed": "Nie udało się ukończyć tego przebiegu synchronizacji. Ponów synchronizację lub zarządzaj połączeniem z brokerem.",
+    "runNeedsReview": "Niektóre zsynchronizowane elementy wymagają sprawdzenia, zanim synchronizacja będzie mogła być kontynuowana.",
+    "accountFailed": "Nie udało się zsynchronizować tego konta maklerskiego. Ponów synchronizację lub zarządzaj połączeniem z brokerem.",
+    "accountNeedsReview": "Niektóre dane od brokera wymagają sprawdzenia. Ponów synchronizację lub zarządzaj połączeniem z brokerem.",
+    "holdingsSynced": "Pozycje zostały zsynchronizowane, ale synchronizacja transakcji wymaga uwagi. Ponów synchronizację lub zarządzaj połączeniem z brokerem.",
+    "holdingsDeferred": "Synchronizacja pozycji wymaga uwagi. Ponów synchronizację lub zarządzaj połączeniem z brokerem."
+  }
+}

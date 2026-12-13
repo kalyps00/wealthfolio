@@ -15,6 +15,8 @@ const SUPPORTED_FORMATTING_REGIONS: &[&str] = &[
 ];
 const SUPPORTED_UI_LANGUAGES: &[&str] = &[
     "en", "fr", "de", "es", "pt", "zh", "zh-Hant", "ja", "ko", "it", "ar",
+    // [CUSTOM] Polish UI language
+    "pl",
 ];
 
 /// Traditional Chinese is written in Taiwan, Hong Kong and Macau. Match the

@@ -1,0 +1,312 @@
+{
+  "section": {
+    "deviceSync": "Synchronizacja urządzeń",
+    "connectedDevices": "Połączone urządzenia",
+    "otherConnectedDevices": "Inne połączone urządzenia",
+    "manageDevices": "Zarządzaj urządzeniami",
+    "options": "Opcje",
+    "deviceActions": "Działania dla urządzenia"
+  },
+  "setup": {
+    "cardDescription": "Bezpiecznie synchronizuj swoje dane na wszystkich urządzeniach.",
+    "connectToSync": "Połącz to urządzenie, aby synchronizować",
+    "keepInSync": "Utrzymuj synchronizację między urządzeniami",
+    "foundOtherDevices": "Na Twoim koncie wykryto inne połączone urządzenia. Kontynuuj, aby połączyć to urządzenie.",
+    "encryptedInfo": "Twoje dane są szyfrowane metodą end-to-end. Tylko Twoje urządzenia mogą je odczytać.",
+    "morePreview": "+{{count}} więcej",
+    "settingUp": "Konfigurowanie...",
+    "connectThisDevice": "Połącz to urządzenie",
+    "enableDeviceSync": "Włącz synchronizację urządzeń",
+    "morePreview_one": "+{{count}} więcej",
+    "morePreview_few": "+{{count}} więcej",
+    "morePreview_many": "+{{count}} więcej",
+    "morePreview_other": "+{{count}} więcej"
+  },
+  "status": {
+    "syncError": "Błąd synchronizacji",
+    "syncPaused": "Synchronizacja wstrzymana",
+    "synced": "Zsynchronizowano",
+    "syncing": "Synchronizowanie",
+    "connected": "Połączono",
+    "needsSetup": "Wymaga konfiguracji",
+    "revoked": "Unieważniono",
+    "notConnected": "Niepołączono",
+    "online": "Online",
+    "never": "Nigdy",
+    "minutesAgo": "{{count}} min temu",
+    "hoursAgo": "{{count}} godz. temu",
+    "daysAgo": "{{count}} d temu",
+    "thisDevice": "To urządzenie",
+    "thisDeviceSuffix": "· To urządzenie",
+    "minutesAgo_one": "{{count}} min temu",
+    "minutesAgo_few": "{{count}} min temu",
+    "minutesAgo_many": "{{count}} min temu",
+    "minutesAgo_other": "{{count}} min temu",
+    "hoursAgo_one": "{{count}} godz. temu",
+    "hoursAgo_few": "{{count}} godz. temu",
+    "hoursAgo_many": "{{count}} godz. temu",
+    "hoursAgo_other": "{{count}} godz. temu",
+    "daysAgo_one": "{{count}} d temu",
+    "daysAgo_few": "{{count}} d temu",
+    "daysAgo_many": "{{count}} d temu",
+    "daysAgo_other": "{{count}} d temu"
+  },
+  "engine": {
+    "pauseSync": "Wstrzymaj synchronizację",
+    "resumeSync": "Wznów synchronizację",
+    "updating": "Aktualizowanie...",
+    "backgroundPaused": "Synchronizacja w tle wstrzymana",
+    "backgroundResumed": "Synchronizacja w tle wznowiona",
+    "updateFailed": "Nie udało się zaktualizować synchronizacji w tle"
+  },
+  "errorState": {
+    "failedToInitialize": "Nie udało się zainicjalizować synchronizacji urządzeń.",
+    "initializationFailed": "Inicjalizacja nie powiodła się",
+    "failedToLoadDevices": "Nie udało się wczytać urządzeń",
+    "tryRefreshing": "Spróbuj odświeżyć."
+  },
+  "stale": {
+    "keysNeedUpdating": "Klucze wymagają aktualizacji",
+    "keysNeedUpdatingDescription": "Ustawienia zabezpieczeń uległy zmianie na innym urządzeniu. Połącz to urządzenie ponownie, aby kontynuować synchronizację.",
+    "updateThisDevice": "Zaktualizuj to urządzenie"
+  },
+  "orphaned": {
+    "restoreTitle": "Użyj tego urządzenia do przywrócenia synchronizacji",
+    "restoreDescription": "Nie ma innego dostępnego połączonego urządzenia. Uruchomimy synchronizację ponownie, używając danych znajdujących się już na tym urządzeniu.",
+    "confirmDescription": "Uruchomimy synchronizację ponownie, używając danych znajdujących się już na tym urządzeniu.",
+    "restarting": "Ponowne uruchamianie..."
+  },
+  "untrusted": {
+    "notConnectedYet": "To urządzenie nie jest jeszcze połączone",
+    "enterCodeFromDevices_one": "Wprowadź kod z {{count}} innego połączonego urządzenia.",
+    "enterCodeFromDevices_few": "Wprowadź kod z jednego z {{count}} innych połączonych urządzeń.",
+    "enterCodeFromDevices_many": "Wprowadź kod z jednego z {{count}} innych połączonych urządzeń.",
+    "enterCodeFromDevices_other": "Wprowadź kod z jednego z {{count}} innych połączonych urządzeń.",
+    "enterCodeGeneric": "Wprowadź kod z innego połączonego urządzenia, aby zsynchronizować dane.",
+    "connectThisDevice": "Połącz to urządzenie",
+    "connectToStartSyncing": "Połącz to urządzenie, aby rozpocząć synchronizację."
+  },
+  "connect": {
+    "connectAnotherDevice": "Połącz kolejne urządzenie",
+    "connectThisDevice": "Połącz to urządzenie",
+    "pair": "Sparuj",
+    "unpair": "Rozparuj",
+    "revoke": "Unieważnij",
+    "rename": "Zmień nazwę",
+    "disconnect": "Rozłącz"
+  },
+  "waitingSnapshot": {
+    "otherDeviceFinishing": "Twoje drugie urządzenie nadal kończy konfigurację.",
+    "setupAlmostDone": "Konfiguracja jest prawie gotowa.",
+    "trustedHint": "Możesz teraz przyspieszyć ten proces lub poczekać — kontynuujemy automatycznie w tle.",
+    "untrustedHint": "Najpierw dokończ konfigurację na drugim połączonym urządzeniu. Ta strona zaktualizuje się automatycznie.",
+    "checking": "Sprawdzanie...",
+    "checkAgain": "Sprawdź ponownie",
+    "preparing": "Przygotowywanie...",
+    "speedUpSetup": "Przyspiesz konfigurację"
+  },
+  "bootstrap": {
+    "couldNotRetryTitle": "Nie udało się ponowić synchronizacji"
+  },
+  "snapshot": {
+    "uploadedTitle": "Migawka przesłana",
+    "uploadedDescription": "Nowo połączone urządzenia mogą teraz zakończyć synchronizację na podstawie tej migawki.",
+    "skippedTitle": "Przesyłanie migawki pominięte",
+    "cancelledTitle": "Przesyłanie migawki anulowane",
+    "resultTitle": "Wynik przesyłania migawki",
+    "failedTitle": "Przesyłanie migawki nie powiodło się"
+  },
+  "reinit": {
+    "title": "Skonfigurować synchronizację ponownie z tego urządzenia?",
+    "description": "Zachowamy dane na tym urządzeniu i użyjemy ich do ponownego uruchomienia synchronizacji. Inne połączone urządzenia mogą wymagać ponownego połączenia.",
+    "notNow": "Nie teraz",
+    "continue": "Kontynuuj"
+  },
+  "recovery": {
+    "title": "Skonfiguruj to urządzenie ponownie",
+    "description": "Synchronizacja została wyłączona dla tego urządzenia. Skonfiguruj ją ponownie, aby Twoje dane były aktualne na wszystkich urządzeniach.",
+    "notNow": "Nie teraz",
+    "settingUp": "Konfigurowanie...",
+    "setUpAgain": "Skonfiguruj to urządzenie ponownie"
+  },
+  "disconnectDialog": {
+    "title": "Rozłączyć to urządzenie?",
+    "description": "Spowoduje to usunięcie synchronizacji z tego urządzenia. Możesz skonfigurować ją ponownie później.",
+    "disconnecting": "Rozłączanie...",
+    "disconnect": "Rozłącz"
+  },
+  "unpairDialog": {
+    "titleLast": "Rozparować ostatnie urządzenie?",
+    "title": "Rozparować urządzenie?",
+    "descriptionLast": "To jest Twoje jedyne połączone urządzenie. Aby nadal synchronizować dane, trzeba będzie ponownie połączyć urządzenie.",
+    "description": "Spowoduje to usunięcie urządzenia „{{name}}” z Twojego konta. Aby synchronizować dane, konieczne będzie jego ponowne połączenie.",
+    "unpairing": "Rozparowywanie...",
+    "unpair": "Rozparuj"
+  },
+  "toasts": {
+    "reinitFailed": "Nie udało się ponownie zainicjalizować synchronizacji",
+    "disconnectFailed": "Nie udało się rozłączyć",
+    "unpairFailed": "Nie udało się rozparować urządzenia"
+  },
+  "pairing": {
+    "connectThisDeviceTitle": "Połącz to urządzenie",
+    "enterCodeDescription": "Wprowadź kod wyświetlony na drugim urządzeniu.",
+    "connectAnotherTitle": "Połącz kolejne urządzenie",
+    "scanOrEnterDescription": "Zeskanuj ten kod na nowym urządzeniu lub wpisz go ręcznie.",
+    "gettingReadyTitle": "Przygotowywanie tego urządzenia",
+    "gettingReadyDescription": "To zajmie tylko chwilę.",
+    "prepareFailed": "Nie udało się dokończyć przygotowywania tego urządzenia.",
+    "verifySecurityCode": "Sprawdź kod zabezpieczający",
+    "transferringData": "Przesyłanie danych",
+    "transferringDataDescription": "Szyfrowanie kopii Twoich danych dla nowego urządzenia. Może to potrwać minutę.",
+    "preparingData": "Przygotowywanie danych",
+    "preparingDataDescription": "Połączenie potwierdzone. Pozostaw Wealthfolio otwarte na obu urządzeniach podczas przygotowywania danych.",
+    "securingConnection": "Zabezpieczanie połączenia",
+    "securingConnectionDescription": "Wymiana kluczy szyfrowania z drugim urządzeniem."
+  },
+  "displayCode": {
+    "generating": "Generowanie kodu",
+    "copyCode": "Kopiuj kod",
+    "copied": "Skopiowano",
+    "expiresIn": "Wygasa za {{time}}",
+    "expiredTitle": "Ten kod wygasł",
+    "expiredDescription": "Kody działają przez kilka minut, aby zachować bezpieczeństwo parowania. Wygeneruj nowy, aby kontynuować.",
+    "newCode": "Pobierz nowy kod"
+  },
+  "enterCode": {
+    "openingCamera": "Otwieranie aparatu…",
+    "scanQrCode": "Skanuj kod QR",
+    "scanInstructions": "Umieść kod QR wewnątrz ramki.",
+    "or": "Lub",
+    "paste": "Wklej",
+    "connecting": "Łączenie…",
+    "connect": "Połącz",
+    "cameraOpenError": "Nie można otworzyć aparatu. Spróbuj ponownie.",
+    "cameraCloseError": "Nie można zamknąć aparatu. Spróbuj ponownie.",
+    "cameraUnavailable": "Brak dostępnego aparatu. Użyj urządzenia fizycznego do zeskanowania lub wpisz kod parowania poniżej.",
+    "scanHint": "Skieruj aparat na kod na drugim urządzeniu.",
+    "codeLabel": "Kod parowania"
+  },
+  "sas": {
+    "description": "Upewnij się, że drugie urządzenie pokazuje ten sam kod. Chroni to przed połączeniem niepowołanych osób.",
+    "codesMatch": "Kody są zgodne",
+    "codesDontMatch": "Nie są zgodne",
+    "waitingDescription": "Sprawdź, czy drugie urządzenie pokazuje ten kod, a następnie potwierdź na nim.",
+    "mismatchTitle": "Parowanie zatrzymane",
+    "mismatchDescription": "Kody nie były zgodne, więc nic nie zostało udostępnione. Spróbuj ponownie z nowym kodem."
+  },
+  "waiting": {
+    "waitingForConfirmation": "Oczekiwanie na potwierdzenie na drugim urządzeniu…"
+  },
+  "result": {
+    "allSet": "Wszystko gotowe!",
+    "connectedSuccessfully": "Urządzenie zostało pomyślnie połączone",
+    "done": "Gotowe",
+    "connectionFailed": "Nie udało się połączyć",
+    "tryAgain": "Spróbuj ponownie",
+    "devicesConnected": "Urządzenia połączone",
+    "finishOnOtherDevice": "Dokończ konfigurację na drugim urządzeniu. Wyświetli status Gotowe, gdy dane znajdą się na miejscu."
+  },
+  "restore": {
+    "dialogTitle": "Dokończ konfigurację tego urządzenia",
+    "transferring": {
+      "title": "Przesyłanie danych",
+      "description": "Pobieranie i weryfikacja zaszyfrowanej kopii z drugiego urządzenia."
+    },
+    "waiting": {
+      "title": "Oczekiwanie na aktualną kopię",
+      "description": "Aktualna zaszyfrowana kopia nie jest jeszcze dostępna. Konfiguracja będzie kontynuowana automatycznie, gdy będzie gotowa."
+    },
+    "consent": {
+      "title": "Zastąpić dane w tym profilu?",
+      "titleNamed": "Zastąpić dane w profilu „{{profile}}”?",
+      "description": "Dane z drugiego urządzenia zastąpią dane na tym urządzeniu.",
+      "descriptionDated": "Dane z drugiego urządzenia (skopiowane {{date}}) zastąpią dane na tym urządzeniu.",
+      "replace": "Zastąp dane",
+      "backupLabel": "Najpierw utwórz kopię zapasową tego profilu",
+      "backupAndReplace": "Utwórz kopię i zastąp",
+      "descriptionEmpty": "Twoje drugie urządzenie ma pusty portfel. Kontynuowanie spowoduje zastąpienie portfela na tym urządzeniu tym pustym portfelem."
+    },
+    "backingUp": {
+      "title": "Tworzenie kopii zapasowej tego profilu",
+      "description": "Zapisywanie kopii tego profilu przed zastąpieniem danych."
+    },
+    "replacing": {
+      "title": "Zastępowanie danych na tym urządzeniu",
+      "description": "Umieszczanie danych z drugiego urządzenia."
+    },
+    "ready": {
+      "title": "Gotowe",
+      "description": "To urządzenie jest skonfigurowane i zsynchronizowane."
+    },
+    "cancelled": {
+      "title": "Konfiguracja została anulowana",
+      "description": "Nic nie zostało zastąpione. Możesz dokończyć konfigurację w dowolnym momencie."
+    },
+    "cancelSetup": "Anuluj konfigurację",
+    "hide": "Ukryj",
+    "continueInBackground": "Kontynuuj w tle",
+    "tryAgain": "Spróbuj ponownie",
+    "startAgain": "Zacznij od nowa",
+    "finishSetup": "Dokończ konfigurację",
+    "retryHint": {
+      "transfer": "Nic nie zostało zastąpione. Możesz spróbować przesłać dane ponownie.",
+      "consent": "Nic nie zostało zastąpione. Ponowna próba ponownie poprosi o Twoje potwierdzenie.",
+      "new_attempt": "Nic nie zostało zastąpione. Zacznij od nowa, aby użyć najnowszej kopii z drugiego urządzenia."
+    },
+    "errors": {
+      "SUBSCRIPTION_REQUIRED": "Synchronizacja urządzeń wymaga aktywnej subskrypcji",
+      "DEVICE_NOT_READY": "To urządzenie nie jest jeszcze gotowe do synchronizacji",
+      "SNAPSHOT_WAIT_TIMED_OUT": "Aktualna kopia nie pojawiła się w wymaganym czasie",
+      "SNAPSHOT_UNAVAILABLE": "Kopia z drugiego urządzenia nie jest już dostępna",
+      "SNAPSHOT_SCHEMA_NEWER": "Zaktualizuj tę aplikację, aby dokończyć konfigurację",
+      "SNAPSHOT_INVALID": "Nie udało się zweryfikować przesłanych danych",
+      "TRANSFER_FAILED": "Transfer nie został ukończony",
+      "BACKUP_FAILED": "Tworzenie kopii zapasowej nie powiodło się",
+      "RESTORE_FAILED": "Nie udało się zastąpić danych"
+    },
+    "banner": {
+      "title": "Konfiguracja na tym urządzeniu nie została ukończona",
+      "running": "Konfiguracja jest kontynuowana w tle.",
+      "needsApproval": "Wymagane jest Twoje potwierdzenie, aby zastąpić dane tego profilu.",
+      "failed": "Konfiguracja została przerwana przed zakończeniem.",
+      "cancelled": "Konfiguracja została anulowana. Dokończ ją, gdy będziesz gotowy.",
+      "show": "Pokaż postęp"
+    }
+  },
+  "errors": {
+    "portfolioRepair": "Portfel zawiera odwołanie do usuniętego konta. Otwórz Ustawienia > Portfele, edytuj portfel, a następnie zapisz.",
+    "fallback": "Coś poszło nie tak. Spróbuj ponownie.",
+    "restoreRequired": "Synchronizację należy przywrócić z tego urządzenia, zanim będzie można połączyć kolejne urządzenie.",
+    "invalidCode": "Nieprawidłowy kod. Sprawdź go i spróbuj ponownie.",
+    "expired": "Sesja wygasła. Zacznij od nowa.",
+    "cancelled": "Parowanie zostało anulowane.",
+    "network": "Błąd sieci. Sprawdź połączenie.",
+    "timeout": "Przekroczono limit czasu połączenia.",
+    "notFound": "Nie znaleziono sesji lub wygasła.",
+    "security": "Weryfikacja zabezpieczeń nie powiodła się.",
+    "technical": "Nie udało się ukończyć synchronizacji. Spróbuj ponownie. Jeśli problem będzie się powtarzał, sprawdź logi aplikacji.",
+    "namedPortfolioRepair": "Portfel „{{name}}” zawiera odwołanie do usuniętego konta. Otwórz Ustawienia > Portfele, edytuj portfel, a następnie zapisz."
+  },
+  "wizard": {
+    "progressLabel": "Postęp konfiguracji",
+    "steps": {
+      "connect": "Połącz",
+      "transfer": "Prześlij",
+      "download": "Pobierz",
+      "apply": "Zastosuj",
+      "done": "Gotowe"
+    },
+    "encryptedNote": "Szyfrowanie end-to-end. Tylko Twoje urządzenia mogą odczytać Twoje dane.",
+    "backgroundNote": "Możesz zamknąć to okno. Konfiguracja jest kontynuowana w tle.",
+    "details": {
+      "encrypt": "Zaszyfruj swoje dane",
+      "upload": "Prześlij zaszyfrowaną kopię",
+      "sendKeys": "Wyślij klucze na nowe urządzenie",
+      "waitForUpload": "Poczekaj na aktualną kopię",
+      "downloadAndVerify": "Pobierz i zweryfikuj zaszyfrowaną kopię",
+      "replace": "Zastąp dane na tym urządzeniu",
+      "backup": "Utwórz kopię zapasową tego profilu"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "buttons": {
+    "continue": "Kontynuuj",
+    "subscribeConnect": "Subskrybuj i połącz",
+    "getStarted": "Rozpocznij"
+  },
+  "steps": {
+    "chooseMode": {
+      "subtitle": "Dwa sposoby śledzenia Twojego portfela.",
+      "holdings": {
+        "title": "Pozycje",
+        "subtitle": "Śledzenie wartości",
+        "badge": "Najlepsze do szybkiego śledzenia bez dużego nakładu pracy.",
+        "features": {
+          "netWorth": "Wartość netto i alokacja",
+          "unrealizedPnl": "Wartość i niezrealizowany zysk/strata",
+          "priceBased": "Wyniki oparte na cenach",
+          "fastSetup": "Szybka i lekka konfiguracja"
+        },
+        "limit": "Ograniczenie: brak TWR/IRR opartych na transakcjach.",
+        "note": "Uwaga: wymaga aktualizowania pozycji."
+      },
+      "transactions": {
+        "title": "Transakcje",
+        "subtitle": "Śledzenie wyników",
+        "badge": "Najlepsze do pełnej analityki wyników.",
+        "features": {
+          "totalReturn": "Łączna stopa zwrotu w czasie",
+          "attribution": "Atrybucja zysków i przepływów pieniężnych",
+          "completeView": "Najpełniejszy obraz wyników",
+          "brokerSync": "Najlepsze przy synchronizacji z brokerem lub imporcie CSV"
+        },
+        "limit": "Ograniczenie: wymaga rejestrowania wszystkich transakcji.",
+        "note": "Uwaga: automatyczne przy synchronizacji z brokerem."
+      },
+      "footnote": "Możesz używać różnych trybów dla różnych kont.",
+      "learnMore": "Dowiedz się więcej"
+    },
+    "preferences": {
+      "subtitle": "Tylko kilka preferencji na początek",
+      "currencyLabel": "Waluta",
+      "timezoneLabel": "Strefa czasowa",
+      "other": "Inne",
+      "selectCurrency": "Wybierz walutę",
+      "selectTimezone": "Wybierz strefę czasową",
+      "searchCurrenciesPlaceholder": "Szukaj walut...",
+      "searchTimezonesPlaceholder": "Szukaj stref czasowych...",
+      "noCurrenciesFound": "Nie znaleziono walut",
+      "noTimezonesFound": "Nie znaleziono stref czasowych",
+      "currencyRequired": "Wybierz walutę bazową.",
+      "timezoneRequired": "Wybierz strefę czasową.",
+      "languageLabel": "Język",
+      "formattingRegionLabel": "Region i formaty",
+      "searchRegionsPlaceholder": "Szukaj regionów...",
+      "noRegionsFound": "Nie znaleziono regionów",
+      "searchLanguagesPlaceholder": "Szukaj języków...",
+      "noLanguagesFound": "Nie znaleziono języków"
+    }
+  },
+  "appearance": {
+    "subtitle": "Dostosuj wygląd aplikacji",
+    "changeLater": "Możesz to zmienić w dowolnym momencie w Ustawieniach."
+  },
+  "connect": {
+    "optional": "Opcjonalne",
+    "title": "Wealthfolio Connect",
+    "subtitle": "Automatycznie synchronizuj swoje konta maklerskie, zachowując prywatność danych.",
+    "learnMore": "Dowiedz się więcej o Connect",
+    "features": {
+      "brokerageSync": {
+        "title": "Synchronizacja z brokerami",
+        "description": "Automatycznie synchronizuj konta i transakcje do swojej lokalnej bazy danych."
+      },
+      "deviceSync": {
+        "title": "Synchronizacja urządzeń",
+        "description": "Utrzymuj bazę danych zsynchronizowaną na wszystkich urządzeniach dzięki szyfrowaniu end-to-end."
+      },
+      "householdView": {
+        "title": "Widok gospodarstwa domowego",
+        "description": "Udostępniaj wybrane konta rodzinie i przeglądaj wspólne podsumowanie."
+      }
+    }
+  }
+}
