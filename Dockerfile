@@ -69,7 +69,8 @@ RUN rm -rf crates/*/tests apps/server/tests && cargo chef prepare --recipe-path 
 # Third-party dependencies only; cache-warm.yml exports these layers for CI
 FROM chef AS deps
 COPY --from=planner /app/recipe.json recipe.json
-RUN xx-cargo chef cook --locked --release -p wealthfolio-server --recipe-path recipe.json
+# [CUSTOM] Disable cloud connect-sync and device-sync features for self-hosted RPi 5 build
+RUN xx-cargo chef cook --locked --release --no-default-features -p wealthfolio-server --recipe-path recipe.json
 
 FROM deps AS backend
 # Wealthfolio Connect configuration (baked into server binary at build time)
@@ -92,7 +93,8 @@ RUN --mount=type=secret,id=connect-storage-hosts \
         echo "The connect-storage-hosts override must contain approved hosts" >&2; exit 1; \
       fi; \
     fi && \
-    xx-cargo build --locked --release --manifest-path apps/server/Cargo.toml && \
+    # [CUSTOM] Build without cloud connect-sync and device-sync features
+    xx-cargo build --locked --release --no-default-features --manifest-path apps/server/Cargo.toml && \
     # Move the binary to a predictable location because the target dir changes with --target
     cp target/$(xx-cargo --print-target-triple)/release/wealthfolio-server /wealthfolio-server
 

@@ -124,6 +124,9 @@
       "source": "Źródło",
       "period": "Okres",
       "save": "Zapisz",
+      "fetch_gus": "Pobierz z GUS",
+      "fetching_gus": "Pobieranie CPI z GUS...",
+      "fetch_gus_success": "Zsynchronizowano oficjalny CPI GUS (dodano: {{inserted}}, zaktualizowano: {{updated}}, zachowano ręczne: {{skipped}}, najnowszy: {{latest}}).",
       "missing_banner_title": "Brak najnowszego odczytu CPI GUS",
       "missing_banner_body": "Odczyt CPI r/r GUS za {{period}} nie został jeszcze wpisany. Uzupełnij go, aby zachować dokładną indeksację EDO/COI i realny zysk.",
       "open_cpi_tab": "Uzupełnij CPI"

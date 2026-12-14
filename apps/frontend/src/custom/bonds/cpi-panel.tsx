@@ -22,6 +22,7 @@ import { useTranslation } from "react-i18next";
 
 import {
   deleteCpiRate,
+  fetchGusCpiRates,
   listCpiRates,
   upsertCpiRate,
   type MissingCpiNotice,
@@ -69,6 +70,11 @@ export function CpiPanel({ suggestedMissing }: CpiPanelProps) {
     onSuccess: invalidate,
   });
 
+  const fetchGusMutation = useMutation({
+    mutationFn: () => fetchGusCpiRates({ overwrite: false }),
+    onSuccess: invalidate,
+  });
+
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
     const parsedYear = Number.parseInt(year, 10);
@@ -86,9 +92,21 @@ export function CpiPanel({ suggestedMissing }: CpiPanelProps) {
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>{t("bonds.cpi.title")}</CardTitle>
-        <CardDescription>{t("bonds.cpi.description")}</CardDescription>
+      <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <CardTitle>{t("bonds.cpi.title")}</CardTitle>
+          <CardDescription>{t("bonds.cpi.description")}</CardDescription>
+        </div>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => fetchGusMutation.mutate()}
+          disabled={fetchGusMutation.isPending}
+        >
+          <Icons.Refresh className="me-2 size-4" />
+          {fetchGusMutation.isPending ? t("bonds.cpi.fetching_gus") : t("bonds.cpi.fetch_gus")}
+        </Button>
       </CardHeader>
       <CardContent className="space-y-4">
         <form onSubmit={handleSubmit} className="grid gap-3 sm:grid-cols-5 sm:items-end">
@@ -144,6 +162,19 @@ export function CpiPanel({ suggestedMissing }: CpiPanelProps) {
 
         {upsertMutation.isError && (
           <p className="text-destructive text-sm">{upsertMutation.error.message}</p>
+        )}
+        {fetchGusMutation.isError && (
+          <p className="text-destructive text-sm">{fetchGusMutation.error.message}</p>
+        )}
+        {fetchGusMutation.isSuccess && (
+          <p className="text-muted-foreground text-sm">
+            {t("bonds.cpi.fetch_gus_success", {
+              inserted: fetchGusMutation.data.insertedCount,
+              updated: fetchGusMutation.data.updatedCount,
+              skipped: fetchGusMutation.data.skippedManualCount,
+              latest: fetchGusMutation.data.latestPeriod ?? "—",
+            })}
+          </p>
         )}
 
         <div className="max-h-80 overflow-y-auto rounded-md border">

@@ -26,6 +26,11 @@ services:
     environment:
       TZ: "${TZ:-Europe/Warsaw}"
       WF_COOKIE_SECURE: "${WF_COOKIE_SECURE:-auto}"
+      # Read-only widget token for gethomepage/homepage customapi widget (leave empty to disable /api/v1/custom/widget)
+      WF_CUSTOM_WIDGET_TOKEN: "${WF_CUSTOM_WIDGET_TOKEN:-}"
+      # Periodic Polish NBP D-1, Treasury bonds Net Worth, and optional Stooq auto-sync
+      WF_CUSTOM_AUTO_SYNC_ENABLED: "${WF_CUSTOM_AUTO_SYNC_ENABLED:-true}"
+      WF_CUSTOM_AUTO_SYNC_INTERVAL_HOURS: "${WF_CUSTOM_AUTO_SYNC_INTERVAL_HOURS:-6}"
     logging:
       driver: json-file
       options:

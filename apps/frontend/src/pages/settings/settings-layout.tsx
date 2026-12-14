@@ -13,8 +13,9 @@ export default function SettingsLayout() {
   const location = useLocation();
   const navigate = useNavigate();
   const { isTauri, isMobile } = usePlatform();
-  // The embedded MCP server only ships in the desktop build & web server, not on iOS/Android app.
-  const hasMcpServer = !(isTauri && isMobile);
+  // [CUSTOM] Hide cloud Connect, MCP Agent Access, and third-party Addons in self-hosted web mode.
+  const isSelfHostedWeb = !isTauri;
+  const hasMcpServer = !(isTauri && isMobile) && !isSelfHostedWeb;
 
   const sections = useMemo(
     () => [
@@ -90,12 +91,17 @@ export default function SettingsLayout() {
       {
         title: t("settings:nav.sections.connections"),
         items: [
-          {
-            title: t("settings:nav.items.connect"),
-            href: "connect",
-            subtitle: t("settings:nav.subtitles.connect"),
-            icon: <Icons.CloudSync2 className="text-info size-6" />,
-          },
+          // [CUSTOM] Hide Wealthfolio Connect in self-hosted web fork
+          ...(!isSelfHostedWeb
+            ? [
+                {
+                  title: t("settings:nav.items.connect"),
+                  href: "connect",
+                  subtitle: t("settings:nav.subtitles.connect"),
+                  icon: <Icons.CloudSync2 className="text-info size-6" />,
+                },
+              ]
+            : []),
           {
             title: t("settings:nav.items.market_data"),
             href: "market-data",
@@ -120,17 +126,22 @@ export default function SettingsLayout() {
             : []),
         ],
       },
-      {
-        title: t("settings:nav.sections.extensions"),
-        items: [
-          {
-            title: t("settings:nav.items.addons"),
-            href: "addons",
-            subtitle: t("settings:nav.subtitles.addons"),
-            icon: <Icons.Package className="size-5" />,
-          },
-        ],
-      },
+      // [CUSTOM] Hide external Addons section in self-hosted web fork
+      ...(!isSelfHostedWeb
+        ? [
+            {
+              title: t("settings:nav.sections.extensions"),
+              items: [
+                {
+                  title: t("settings:nav.items.addons"),
+                  href: "addons",
+                  subtitle: t("settings:nav.subtitles.addons"),
+                  icon: <Icons.Package className="size-5" />,
+                },
+              ],
+            },
+          ]
+        : []),
       {
         title: t("settings:nav.sections.about"),
         items: [
@@ -143,7 +154,7 @@ export default function SettingsLayout() {
         ],
       },
     ],
-    [t, hasMcpServer],
+    [t, hasMcpServer, isSelfHostedWeb],
   );
 
   // Check if we're on the main settings page (mobile) or a specific setting page

@@ -139,6 +139,15 @@ export interface UpsertCpiRateInput {
   source: string;
 }
 
+export interface GusCpiSyncResult {
+  sourceUrl: string;
+  parsedCount: number;
+  insertedCount: number;
+  updatedCount: number;
+  skippedManualCount: number;
+  latestPeriod?: string | null;
+}
+
 export function getBondsOverview(asOf?: string): Promise<BondPortfolioOverview> {
   const query = asOf ? `?asOf=${encodeURIComponent(asOf)}` : "";
   return customRequest<BondPortfolioOverview>(`/bonds${query}`);
@@ -195,5 +204,16 @@ export function updateBondSyncConfig(input: UpdateBondSyncConfigInput): Promise<
 export function runBondSync(): Promise<BondSyncConfig> {
   return customRequest<BondSyncConfig>("/bonds/sync/run", {
     method: "POST",
+  });
+}
+
+export function fetchGusCpiRates(options?: {
+  csvUrl?: string;
+  overwrite?: boolean;
+  minYear?: number;
+}): Promise<GusCpiSyncResult> {
+  return customRequest<GusCpiSyncResult>("/cpi/fetch-gus", {
+    method: "POST",
+    body: JSON.stringify(options ?? {}),
   });
 }

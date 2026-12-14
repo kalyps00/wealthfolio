@@ -11,8 +11,9 @@ import { installLinuxUndoRedo } from "./linux-undo-redo";
 // Initialize i18next before the app renders. The active language is applied
 // from the stored user setting by the settings provider.
 import "./i18n/i18n";
-// [CUSTOM] Register isolated custom i18next namespace
+// [CUSTOM] Register isolated custom i18next namespace and web PWA support
 import "./custom/i18n";
+import { registerCustomPwa } from "./custom/pwa";
 
 if (isAddonDevModeEnabled) {
   void import("./addons/addons-dev-mode");
@@ -30,6 +31,9 @@ if (isTauri) {
   void getPlatform().then((platform) => {
     if (platform.os === "linux") installLinuxUndoRedo();
   });
+} else {
+  // [CUSTOM] Enable installable PWA service worker in self-hosted web mode
+  registerCustomPwa(false);
 }
 
 if (import.meta.env.DEV) {

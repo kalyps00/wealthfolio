@@ -81,7 +81,42 @@ sudo tailscale serve --bg http://127.0.0.1:8088
 tailscale serve status
 ```
 
-## 4. Automated Daily Backups
+## 4. Homepage (`gethomepage/homepage`) Widget Integration
+
+Set `WF_CUSTOM_WIDGET_TOKEN` in `.env.rpi` (generate with
+`openssl rand -hex 24`), connect the Homepage container to the external Docker
+network `wealthfolio_default`, and add a `customapi` widget in
+`/srv/homepage/config/services.yaml`:
+
+```yaml
+- Finanse:
+    - Wealthfolio:
+        href: https://<pi-name>.<tailnet>.ts.net:8443
+        description: Portfel, Obligacje Skarbowe (EDO/COI/TOS), PIT-38
+        siteMonitor: http://wealthfolio:8088/api/v1/healthz
+        widget:
+          type: customapi
+          url: http://wealthfolio:8088/api/v1/custom/widget
+          headers:
+            X-Widget-Token: "<WF_CUSTOM_WIDGET_TOKEN>"
+          mappings:
+            - field: netWorth
+              label: Net Worth
+              format: number
+              suffix: " PLN"
+            - field: bondsNetEarlyPln
+              label: Obligacje (netto)
+              format: number
+              suffix: " PLN"
+            - field: ikeUsedPct
+              label: Limit IKE
+              format: percent
+            - field: nextMaturityDays
+              label: Wykup za (dni)
+              format: number
+```
+
+## 5. Automated Daily Backups
 
 Test the backup script manually first:
 
@@ -100,7 +135,7 @@ access, or a systemd timer):
 > (e.g., via `rsync` to your laptop/NAS) and keep `WF_SECRET_KEY` backed up
 > separately in a password manager.
 
-## 5. Restoring from a Backup
+## 6. Restoring from a Backup
 
 ```bash
 cd /srv/wealthfolio/app

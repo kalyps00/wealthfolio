@@ -14,7 +14,11 @@
     />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <!-- [CUSTOM] PWA mobile status bar & adaptive Monokai theme colors -->
+    <meta name="apple-mobile-web-app-title" content="Wealthfolio" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#1e1c24" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f4fa" media="(prefers-color-scheme: light)" />
     <title>Wealthfolio</title>
     <!-- Splash styles live in an external file on purpose: an inline <style>
          here makes Tauri nonce the CSP style-src at runtime, which disables

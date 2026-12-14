@@ -124,6 +124,9 @@
       "source": "Source",
       "period": "Period",
       "save": "Save",
+      "fetch_gus": "Fetch from GUS",
+      "fetching_gus": "Fetching GUS CPI...",
+      "fetch_gus_success": "Synced official GUS CPI (added: {{inserted}}, updated: {{updated}}, manual kept: {{skipped}}, latest: {{latest}}).",
       "missing_banner_title": "Latest GUS CPI reading missing",
       "missing_banner_body": "GUS CPI y/y for {{period}} has not been entered yet. Add it to keep EDO/COI indexation and real return exact.",
       "open_cpi_tab": "Update CPI"

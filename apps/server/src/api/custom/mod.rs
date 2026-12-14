@@ -13,6 +13,8 @@ use crate::{
 mod bonds;
 mod importers;
 mod pit38;
+pub(crate) mod scheduler;
+pub(crate) mod widget;
 
 pub(crate) fn map_custom_error(err: CustomError) -> ApiError {
     match err {
@@ -42,4 +44,6 @@ pub fn router() -> Router {
         .merge(bonds::router())
         .merge(importers::router())
         .merge(pit38::router())
+        .merge(scheduler::router())
+        .merge(widget::protected_router())
 }

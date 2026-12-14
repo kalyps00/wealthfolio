@@ -18,10 +18,11 @@ use wealthfolio_core::assets::{
     UpdateValuationRequest as CoreValuationRequest,
 };
 use wealthfolio_custom::bonds::{
-    build_portfolio_overview, create_bond, delete_bond, delete_cpi_rate, get_bond_sync_config,
-    list_bonds, list_cpi_rates, record_bond_sync_result, simulate_portfolio, update_bond,
-    update_bond_sync_config, upsert_cpi_rate, BondPortfolioOverview, BondPortfolioSummary,
-    BondSyncConfig, BondSyncValuationMode, BondValuation, CpiRate, CreateBondInput,
+    apply_gus_cpi_entries, build_portfolio_overview, create_bond, delete_bond, delete_cpi_rate,
+    fetch_gus_cpi_entries, get_bond_sync_config, list_bonds, list_cpi_rates,
+    record_bond_sync_result, simulate_portfolio, update_bond, update_bond_sync_config,
+    upsert_cpi_rate, BondPortfolioOverview, BondPortfolioSummary, BondSyncConfig,
+    BondSyncValuationMode, BondValuation, CpiRate, CreateBondInput, GusCpiSyncResult,
     UpdateBondInput, UpdateBondSyncConfigInput, UpsertCpiRateInput,
 };
 
@@ -75,7 +76,10 @@ async fn load_overview(
 
 /// Synchronizes the aggregated Polish Treasury bonds valuation into a managed
 /// Wealthfolio Alternative Asset so main Net Worth stays current.
-async fn sync_bonds_to_net_worth(state: &Arc<AppState>, force: bool) -> ApiResult<BondSyncConfig> {
+pub(crate) async fn sync_bonds_to_net_worth(
+    state: &Arc<AppState>,
+    force: bool,
+) -> ApiResult<BondSyncConfig> {
     let today = Utc::now().date_naive();
     let overview = load_overview(state, today).await?;
     let config = overview.sync_config;
@@ -357,6 +361,41 @@ async fn run_sync_handler(
     Ok(Json(synced))
 }
 
+#[derive(Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct FetchGusCpiRequest {
+    csv_url: Option<String>,
+    #[serde(default)]
+    overwrite: bool,
+    min_year: Option<i32>,
+}
+
+async fn fetch_gus_cpi_handler(
+    axum::Extension(state): axum::Extension<Arc<AppState>>,
+    payload: Option<Json<FetchGusCpiRequest>>,
+) -> ApiResult<Json<GusCpiSyncResult>> {
+    let req = payload.map(|Json(v)| v).unwrap_or_default();
+    let min_year = req.min_year.unwrap_or(2015).clamp(1982, 2100);
+
+    let (source_url, entries) = fetch_gus_cpi_entries(req.csv_url.as_deref(), min_year)
+        .await
+        .map_err(map_custom_error)?;
+
+    let db_access = state.db_access.clone();
+    let result = tokio::task::spawn_blocking(move || -> ApiResult<GusCpiSyncResult> {
+        let conn = db_access.connect_rusqlite()?;
+        apply_gus_cpi_entries(&conn, source_url, &entries, req.overwrite).map_err(map_custom_error)
+    })
+    .await
+    .map_err(|err| ApiError::Internal(err.to_string()))??;
+
+    if result.inserted_count > 0 || result.updated_count > 0 {
+        let _ = sync_bonds_to_net_worth(&state, false).await?;
+    }
+
+    Ok(Json(result))
+}
+
 pub fn router() -> Router {
     Router::new()
         .route("/bonds", get(get_bonds_overview).post(create_bond_handler))
@@ -371,5 +410,6 @@ pub fn router() -> Router {
             put(update_bond_handler).delete(delete_bond_handler),
         )
         .route("/cpi", get(list_cpi_handler).post(upsert_cpi_handler))
+        .route("/cpi/fetch-gus", post(fetch_gus_cpi_handler))
         .route("/cpi/{year}/{month}", delete(delete_cpi_handler))
 }

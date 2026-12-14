@@ -1,11 +1,15 @@
 {
   "name": "Wealthfolio",
   "short_name": "Wealthfolio",
+  "description": "Prywatny tracker portfela, polskich obligacji skarbowych (EDO/COI/TOS) i podatku PIT-38",
+  "lang": "pl",
   "id": "/",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#09090b",
-  "theme_color": "#09090b",
+  "orientation": "any",
+  "background_color": "#1e1c24",
+  "theme_color": "#1e1c24",
   "icons": [
     {
       "src": "/app-icon-192.png",
@@ -24,6 +28,23 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Obligacje Skarbowe",
+      "short_name": "Obligacje",
+      "url": "/custom/bonds"
+    },
+    {
+      "name": "PIT-38 / IKE / IKZE",
+      "short_name": "PIT-38",
+      "url": "/custom/pit38"
+    },
+    {
+      "name": "Importer XTB / Pekao",
+      "short_name": "Importer",
+      "url": "/custom/importers"
     }
   ]
 }

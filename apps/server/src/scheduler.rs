@@ -188,6 +188,9 @@ pub fn start_background_workers(state: Arc<AppState>) {
         .lock()
         .unwrap_or_else(|poisoned| poisoned.into_inner())
         .push(worker);
+
+    // [CUSTOM] Periodic Polish NBP D-1, Treasury bonds Net Worth, and optional Stooq sync
+    crate::api::custom::scheduler::start_custom_scheduler(state);
 }
 
 #[cfg(all(test, feature = "device-sync"))]
