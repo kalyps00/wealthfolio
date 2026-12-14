@@ -31,8 +31,12 @@ mod accounts;
 mod activities;
 mod addon_network;
 mod addons;
+// [CUSTOM] Feature-gated MCP and AI API modules
+#[cfg(feature = "mcp")]
 mod agent_access;
+#[cfg(feature = "ai")]
 mod ai_chat;
+#[cfg(feature = "ai")]
 mod ai_providers;
 mod allocation_targets;
 mod alternative_assets;
@@ -170,6 +174,7 @@ pub fn app_router(state: Arc<AppState>, config: &Config) -> anyhow::Result<Route
         profiles,
         auth::AuthState {
             auth: state.auth.clone(),
+            #[cfg(feature = "oidc")]
             oidc: state.oidc.clone(),
         },
         config,
@@ -215,15 +220,25 @@ fn app_router_with_profiles(
         .merge(taxonomies::router())
         .merge(net_worth::router())
         .merge(alternative_assets::router())
-        .merge(ai_providers::router())
-        .merge(ai_chat::router())
         .merge(health::router())
         .merge(custom_providers::router())
         .merge(spending::router())
         .merge(allocation_targets::router())
-        .merge(agent_access::router())
         // [CUSTOM] Polish fork routes (/api/v1/custom/*)
         .nest("/custom", custom::router());
+
+    // [CUSTOM] Feature-gated AI and MCP routes
+    #[cfg(feature = "ai")]
+    {
+        protected_api = protected_api
+            .merge(ai_providers::router())
+            .merge(ai_chat::router());
+    }
+
+    #[cfg(feature = "mcp")]
+    {
+        protected_api = protected_api.merge(agent_access::router());
+    }
 
     #[cfg(feature = "device-sync")]
     {
@@ -269,6 +284,7 @@ fn app_router_with_profiles(
 
     // Timeout wraps only the /api/v1 subtree: /mcp serves long-lived SSE
     // streams that a request timeout would sever.
+    #[cfg_attr(not(feature = "mcp"), allow(unused_mut))]
     let mut router = Router::new()
         .nest("/api/v1", api)
         .layer(middleware::from_fn_with_state(
@@ -281,12 +297,15 @@ fn app_router_with_profiles(
             move |request, next| with_request_timeout(request, next, ordinary_timeout)
         }));
 
+    #[cfg(feature = "mcp")]
     if config.mcp_enabled {
         router = router.route(
             "/mcp",
             axum::routing::any(crate::profiles::mcp).with_state(profiles),
         );
     }
+    #[cfg(not(feature = "mcp"))]
+    let _ = (config.mcp_enabled, &profiles);
 
     Ok(router
         .layer(cors)

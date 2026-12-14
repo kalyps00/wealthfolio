@@ -1,14 +1,18 @@
 use std::path::PathBuf;
 use std::sync::{atomic::AtomicBool, Arc, RwLock};
 
+#[cfg(feature = "ai")]
+use crate::ai_environment::ServerAiEnvironment;
+#[cfg(feature = "oidc")]
+use crate::oidc::OidcManager;
 use crate::{
-    ai_environment::ServerAiEnvironment, auth::AuthManager, config::Config,
-    domain_events::WebDomainEventSink, events::EventBus, oidc::OidcManager,
+    auth::AuthManager, config::Config, domain_events::WebDomainEventSink, events::EventBus,
     secrets::build_secret_store,
 };
 use tracing::warn;
 use tracing_subscriber::prelude::*;
 use tracing_subscriber::{fmt, EnvFilter};
+#[cfg(feature = "ai")]
 use wealthfolio_ai::{AiProviderService, AiProviderServiceTrait, ChatConfig, ChatService};
 use wealthfolio_connect::{
     BrokerSyncService, BrokerSyncServiceTrait, CoreImportRunRepositoryAdapter,
@@ -19,6 +23,8 @@ use wealthfolio_core::portfolio::coordinator::{
     CoordinatorDeps, FactSources, PortfolioCoordinator, WindowCadence,
 };
 use wealthfolio_core::portfolio::projection::ProjectionStoreTrait;
+#[cfg(feature = "ai")]
+use wealthfolio_core::settings::SettingsRepositoryTrait;
 use wealthfolio_core::{
     accounts::AccountService,
     activities::{
@@ -49,16 +55,18 @@ use wealthfolio_core::{
     portfolios::{PortfolioService, PortfolioServiceTrait},
     quotes::{QuoteService, QuoteServiceTrait},
     secrets::SecretStore,
-    settings::{SettingsRepositoryTrait, SettingsService, SettingsServiceTrait},
+    settings::{SettingsService, SettingsServiceTrait},
     taxonomies::{TaxonomyService, TaxonomyServiceTrait},
 };
 use wealthfolio_device_sync::{engine::DeviceSyncRuntimeState, DeviceEnrollService};
+#[cfg(feature = "mcp")]
+use wealthfolio_storage_sqlite::agent::{McpAuditRepository, PatRepository};
+#[cfg(feature = "ai")]
+use wealthfolio_storage_sqlite::ai_chat::AiChatRepository;
 use wealthfolio_storage_sqlite::{
     accounts::AccountRepository,
     activities::ActivityRepository,
     addons::AddonStorageRepository,
-    agent::{McpAuditRepository, PatRepository},
-    ai_chat::AiChatRepository,
     assets::{AlternativeAssetRepository, AssetLogoRepository, AssetRepository},
     db::{self, write_actor},
     fx::FxRepository,
@@ -74,6 +82,7 @@ use wealthfolio_storage_sqlite::{
 };
 
 pub struct AppState {
+    #[cfg(feature = "mcp")]
     pub(crate) mcp_sessions:
         Arc<rmcp::transport::streamable_http_server::session::local::LocalSessionManager>,
     pub(crate) profile_lifecycle: tokio::sync::Mutex<()>,
@@ -122,7 +131,9 @@ pub struct AppState {
     pub asset_logo_service: Arc<dyn AssetLogoServiceTrait + Send + Sync>,
     pub addon_service: Arc<dyn AddonServiceTrait + Send + Sync>,
     pub connect_sync_service: Arc<dyn BrokerSyncServiceTrait + Send + Sync>,
+    #[cfg(feature = "ai")]
     pub ai_provider_service: Arc<dyn AiProviderServiceTrait + Send + Sync>,
+    #[cfg(feature = "ai")]
     pub ai_chat_service: Arc<ChatService<ServerAiEnvironment>>,
     pub data_root: String,
     pub db_path: String,
@@ -132,6 +143,7 @@ pub struct AppState {
     pub secret_store: Arc<dyn SecretStore>,
     pub event_bus: EventBus,
     pub auth: Option<Arc<AuthManager>>,
+    #[cfg(feature = "oidc")]
     pub oidc: Option<Arc<OidcManager>>,
     pub device_enroll_service: Arc<DeviceEnrollService>,
     pub app_sync_repository: Arc<AppSyncRepository>,
@@ -163,8 +175,11 @@ pub struct AppState {
             + Send
             + Sync,
     >,
+    #[cfg(feature = "mcp")]
     pub pat_repository: Arc<PatRepository>,
+    #[cfg(feature = "mcp")]
     pub mcp_audit_repository: Arc<McpAuditRepository>,
+    #[cfg(feature = "ai")]
     pub agent_environment: Arc<dyn wealthfolio_agent_tools::AgentEnvironment>,
     /// Whether the `/mcp` endpoint is mounted (from `Config::mcp_enabled`).
     pub mcp_enabled: bool,
@@ -1002,14 +1017,16 @@ async fn initialize_profile_state(
     // Determine data root directory (parent of DB path)
     let data_root = data_root_path.to_string_lossy().to_string();
 
-    // AI provider service - catalog is embedded at compile time
-    let ai_catalog_json = include_str!("../../../crates/ai/src/ai_providers.json");
-    let ai_provider_service: Arc<dyn AiProviderServiceTrait + Send + Sync> =
+    // [CUSTOM] Feature-gated AI provider service
+    #[cfg(feature = "ai")]
+    let ai_provider_service: Arc<dyn AiProviderServiceTrait + Send + Sync> = {
+        let ai_catalog_json = include_str!("../../../crates/ai/src/ai_providers.json");
         Arc::new(AiProviderService::new(
             settings_repo.clone() as Arc<dyn SettingsRepositoryTrait>,
             secret_store.clone(),
             ai_catalog_json,
-        )?);
+        )?)
+    };
 
     // Health service for portfolio health diagnostics
     let health_dismissal_repository =
@@ -1021,54 +1038,58 @@ async fn initialize_profile_state(
             .with_fx(fx_service.clone()),
     );
 
-    // AI chat repository for thread/message persistence
-    let ai_chat_repository = Arc::new(AiChatRepository::new(pool.clone(), writer.clone()));
-
     let event_bus = EventBus::new(256);
 
-    // Create the AI environment and chat service using the new wealthfolio-ai crate
-    let ai_environment = Arc::new(ServerAiEnvironment::new(
-        base_currency.clone(),
-        timezone.clone(),
-        account_service.clone(),
-        activity_service.clone(),
-        holdings_service.clone(),
-        valuation_service.clone(),
-        goal_service.clone(),
-        settings_service.clone(),
-        secret_store.clone(),
-        ai_chat_repository,
-        quote_service.clone(),
-        asset_service.clone(),
-        allocation_service.clone(),
-        performance_service.clone(),
-        income_service.clone(),
-        health_service.clone(),
-        taxonomy_service.clone(),
-        portfolio_service.clone(),
-        net_worth_service.clone(),
-        limits_service.clone(),
-        cash_activity_service.clone(),
-        activity_taxonomy_assignment_service.clone(),
-        categorization_rules_service.clone(),
-        budget_service.clone(),
-        events_service.clone(),
-        spending_analytics_service.clone(),
-        spending_insight_service.clone(),
-        snapshot_service.clone(),
-        lots_repository.clone(),
-        custom_provider_service.clone(),
-        portfolio_coordinator.clone(),
-        event_bus.clone(),
-        fx_service.clone(),
-        alternative_asset_service.clone(),
-    ));
-    let agent_environment: Arc<dyn wealthfolio_agent_tools::AgentEnvironment> =
-        ai_environment.clone();
-    let ai_chat_service = Arc::new(ChatService::new(ai_environment, ChatConfig::default()));
+    // [CUSTOM] Feature-gated AI chat/agent environment
+    #[cfg(feature = "ai")]
+    let (agent_environment, ai_chat_service) = {
+        let ai_chat_repository = Arc::new(AiChatRepository::new(pool.clone(), writer.clone()));
+        let ai_environment = Arc::new(ServerAiEnvironment::new(
+            base_currency.clone(),
+            timezone.clone(),
+            account_service.clone(),
+            activity_service.clone(),
+            holdings_service.clone(),
+            valuation_service.clone(),
+            goal_service.clone(),
+            settings_service.clone(),
+            secret_store.clone(),
+            ai_chat_repository,
+            quote_service.clone(),
+            asset_service.clone(),
+            allocation_service.clone(),
+            performance_service.clone(),
+            income_service.clone(),
+            health_service.clone(),
+            taxonomy_service.clone(),
+            portfolio_service.clone(),
+            net_worth_service.clone(),
+            limits_service.clone(),
+            cash_activity_service.clone(),
+            activity_taxonomy_assignment_service.clone(),
+            categorization_rules_service.clone(),
+            budget_service.clone(),
+            events_service.clone(),
+            spending_analytics_service.clone(),
+            spending_insight_service.clone(),
+            snapshot_service.clone(),
+            lots_repository.clone(),
+            custom_provider_service.clone(),
+            portfolio_coordinator.clone(),
+            event_bus.clone(),
+            fx_service.clone(),
+            alternative_asset_service.clone(),
+        ));
+        let agent_environment: Arc<dyn wealthfolio_agent_tools::AgentEnvironment> =
+            ai_environment.clone();
+        let ai_chat_service = Arc::new(ChatService::new(ai_environment, ChatConfig::default()));
+        (agent_environment, ai_chat_service)
+    };
 
-    // Agent access: PAT auth + MCP audit trail (server-mode MCP)
+    // [CUSTOM] Feature-gated MCP PAT & audit repositories
+    #[cfg(feature = "mcp")]
     let pat_repository = Arc::new(PatRepository::new(pool.clone(), writer.clone()));
+    #[cfg(feature = "mcp")]
     let mcp_audit_repository = Arc::new(McpAuditRepository::new(pool.clone(), writer.clone()));
 
     // Device enroll service for E2EE sync
@@ -1108,6 +1129,7 @@ async fn initialize_profile_state(
 
     let auth = crate::auth::AuthState::from_config(config).await?;
     let auth_manager = auth.auth;
+    #[cfg(feature = "oidc")]
     let oidc_manager = auth.oidc;
 
     if !final_cash_migration.pending_account_ids.is_empty() {
@@ -1186,6 +1208,7 @@ async fn initialize_profile_state(
     ));
 
     let state = Arc::new(AppState {
+        #[cfg(feature = "mcp")]
         mcp_sessions: Arc::new(Default::default()),
         profile_lifecycle: tokio::sync::Mutex::new(()),
         connect_transition: Arc::new(tokio::sync::RwLock::new(())),
@@ -1223,7 +1246,9 @@ async fn initialize_profile_state(
         asset_logo_service,
         addon_service,
         connect_sync_service,
+        #[cfg(feature = "ai")]
         ai_provider_service,
+        #[cfg(feature = "ai")]
         ai_chat_service,
         data_root,
         db_path,
@@ -1233,6 +1258,7 @@ async fn initialize_profile_state(
         secret_store,
         event_bus,
         auth: auth_manager,
+        #[cfg(feature = "oidc")]
         oidc: oidc_manager,
         device_enroll_service,
         app_sync_repository,
@@ -1254,8 +1280,11 @@ async fn initialize_profile_state(
         allocation_target_service,
         drift_service,
         allocation_worksheet_service,
+        #[cfg(feature = "mcp")]
         pat_repository,
+        #[cfg(feature = "mcp")]
         mcp_audit_repository,
+        #[cfg(feature = "ai")]
         agent_environment,
         mcp_enabled: config.mcp_enabled,
         mcp_audit_enabled: config.mcp_audit_enabled,

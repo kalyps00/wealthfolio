@@ -108,12 +108,17 @@ export default function SettingsLayout() {
             subtitle: t("settings:nav.subtitles.market_data"),
             icon: <Icons.BarChart className="size-5" />,
           },
-          {
-            title: t("settings:nav.items.ai_providers"),
-            href: "ai-providers",
-            subtitle: t("settings:nav.subtitles.ai_providers"),
-            icon: <Icons.SparklesOutline className="size-5" />,
-          },
+          // [CUSTOM] Hide AI Providers in slim self-hosted web fork (ai feature disabled in Docker build)
+          ...(!isSelfHostedWeb
+            ? [
+                {
+                  title: t("settings:nav.items.ai_providers"),
+                  href: "ai-providers",
+                  subtitle: t("settings:nav.subtitles.ai_providers"),
+                  icon: <Icons.SparklesOutline className="size-5" />,
+                },
+              ]
+            : []),
           ...(hasMcpServer
             ? [
                 {

@@ -6,12 +6,14 @@ use crate::{
     main_lib::{build_profile_state, AppState},
 };
 use anyhow::Context;
+#[cfg(feature = "mcp")]
+use axum::response::IntoResponse;
 use axum::{
     body::Body,
     extract::{Path, State},
     http::{Request, StatusCode},
     middleware::Next,
-    response::{IntoResponse, Response},
+    response::Response,
     routing::post,
     Extension, Json, Router,
 };
@@ -77,10 +79,12 @@ pub struct WebProfiles {
     config: Config,
     deletion: Mutex<()>,
     auth: Option<Arc<crate::auth::AuthManager>>,
+    #[cfg(feature = "oidc")]
     pub(crate) oidc: Option<Arc<crate::oidc::OidcManager>>,
     runtimes: Mutex<HashMap<Uuid, Arc<AppState>>>,
     // Keep slow startup serialized without blocking cached runtime lookups.
     initialization: Arc<Mutex<()>>,
+    #[cfg(feature = "mcp")]
     mcp: Mutex<HashMap<Uuid, Router>>,
     visited: std::sync::Mutex<std::collections::HashSet<String>>,
 }
@@ -142,10 +146,12 @@ impl WebProfiles {
             registry,
             config: config.clone(),
             auth: auth.auth,
+            #[cfg(feature = "oidc")]
             oidc: auth.oidc,
             deletion: Mutex::new(()),
             runtimes: Mutex::new(HashMap::new()),
             initialization: Arc::new(Mutex::new(())),
+            #[cfg(feature = "mcp")]
             mcp: Mutex::new(HashMap::new()),
             visited: std::sync::Mutex::new(Default::default()),
         }))
@@ -178,6 +184,7 @@ impl WebProfiles {
             .map_err(failure)?;
         }
         self.visited.lock().map_err(failure)?.insert(owner);
+        #[cfg(feature = "mcp")]
         self.mcp.lock().await.remove(&id);
         let runtime = {
             let _initialization = self.initialization.lock().await;
@@ -200,7 +207,9 @@ impl WebProfiles {
             if let Some(task) = runtime.writer_task.lock().await.take() {
                 task.join().await;
             }
+            #[cfg(feature = "mcp")]
             let mcp_sessions = runtime.mcp_sessions.clone();
+            #[cfg(feature = "mcp")]
             close_mcp_sessions(&mcp_sessions).await?;
             let owner = Arc::downgrade(&runtime._database_owner);
             drop(_lifecycle);
@@ -208,6 +217,7 @@ impl WebProfiles {
             let deadline = tokio::time::Instant::now() + std::time::Duration::from_secs(10);
             while owner.strong_count() > 0 {
                 // An HTTP initialize already in flight may finish after the first close.
+                #[cfg(feature = "mcp")]
                 close_mcp_sessions(&mcp_sessions).await?;
                 if tokio::time::Instant::now() >= deadline {
                     return Err(failure("Profile deletion is pending. Background work is finishing; retry deletion or restart the server."));
@@ -246,6 +256,7 @@ impl WebProfiles {
         )?);
         let default_id = registry.default_id()?;
         let auth = default.auth.clone();
+        #[cfg(feature = "oidc")]
         let oidc = default.oidc.clone();
         let _ = default.profile_binding.set((registry.clone(), default_id));
         crate::scheduler::start_background_workers(default.clone());
@@ -254,11 +265,13 @@ impl WebProfiles {
         Ok(Arc::new(Self {
             registry,
             auth,
+            #[cfg(feature = "oidc")]
             oidc,
             config: config.clone(),
             deletion: Mutex::new(()),
             runtimes: Mutex::new(runtimes),
             initialization: Arc::new(Mutex::new(())),
+            #[cfg(feature = "mcp")]
             mcp: Mutex::new(HashMap::new()),
             visited: std::sync::Mutex::new(Default::default()),
         }))
@@ -290,6 +303,7 @@ impl WebProfiles {
     pub(crate) fn auth_state(&self) -> crate::auth::AuthState {
         crate::auth::AuthState {
             auth: self.auth.clone(),
+            #[cfg(feature = "oidc")]
             oidc: self.oidc.clone(),
         }
     }
@@ -372,6 +386,7 @@ impl WebProfiles {
     }
 }
 
+#[cfg(feature = "mcp")]
 async fn close_mcp_sessions(
     manager: &rmcp::transport::streamable_http_server::session::local::LocalSessionManager,
 ) -> Result<()> {
@@ -737,6 +752,7 @@ pub async fn admit(
     Ok(Response::from_parts(parts, Body::from_stream(stream)))
 }
 
+#[cfg(feature = "mcp")]
 pub async fn mcp(State(root): State<Arc<WebProfiles>>, request: Request<Body>) -> Response {
     use tower::ServiceExt;
     // The PAT lives in the profile's database, so a cold profile starts before

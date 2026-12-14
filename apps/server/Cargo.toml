@@ -12,10 +12,11 @@ wealthfolio-core = { workspace = true }
 wealthfolio-connect = { workspace = true }
 wealthfolio-storage-sqlite = { workspace = true }
 wealthfolio-device-sync = { workspace = true }
-wealthfolio-ai = { workspace = true }
+# [CUSTOM] Optional crates excluded in slim self-hosted RPi 5 builds (--no-default-features)
+wealthfolio-ai = { workspace = true, optional = true }
 wealthfolio-spending = { workspace = true }
-wealthfolio-agent-tools = { workspace = true }
-wealthfolio-mcp = { workspace = true }
+wealthfolio-agent-tools = { workspace = true, optional = true }
+wealthfolio-mcp = { workspace = true, optional = true }
 # [CUSTOM] Isolated crate for Polish fork domain logic and custom_* tables
 wealthfolio-custom = { workspace = true }
 
@@ -56,15 +57,20 @@ tokio-stream = { version = "0.1", features = ["sync"] }
 futures = "0.3"
 futures-core = "0.3"
 semver = "1"
-openidconnect = { version = "4.1", default-features = false }
-rmcp = { workspace = true }
+# [CUSTOM] Optional OIDC and MCP runtime crates
+openidconnect = { version = "4.1", default-features = false, optional = true }
+rmcp = { workspace = true, optional = true }
 subtle = "2"
 tempfile = "3"
 
 [features]
-default = ["connect-sync", "device-sync"]
+# [CUSTOM] Optional features so RPi 5 Docker builds (--no-default-features) skip cloud sync, AI, MCP, and OIDC crates
+default = ["connect-sync", "device-sync", "ai", "mcp", "oidc"]
 connect-sync = []
 device-sync = []
+ai = ["dep:wealthfolio-ai", "dep:wealthfolio-agent-tools"]
+mcp = ["ai", "dep:wealthfolio-mcp", "dep:rmcp"]
+oidc = ["dep:openidconnect"]
 
 [dev-dependencies]
 reqwest = { workspace = true }

@@ -52,6 +52,8 @@ RUN rustup target add $(xx-cargo --print-target-triple)
 ENV CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse
 # Set before cooking: openssl-sys rebuilds when OPENSSL_STATIC changes.
 ENV OPENSSL_STATIC=1
+# [CUSTOM] Strip release binary symbols to cut ARM64 image size without extra link RAM
+ENV CARGO_PROFILE_RELEASE_STRIP=symbols
 RUN cargo install cargo-chef --locked --version 0.1.78
 
 # Reduce the workspace to a dependency recipe (manifests and target layout)

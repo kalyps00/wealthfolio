@@ -3,7 +3,8 @@ import { Icons } from "@wealthfolio/ui/components/ui/icons";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { getAddonNavPinKey, useAddonNavigationPins } from "./addon-navigation-pins";
-// [CUSTOM] Isolated Polish fork navigation entries
+// [CUSTOM] Isolated Polish fork navigation entries & self-hosted web detection
+import { isTauri } from "@/adapters";
 import { buildCustomNavItems } from "@/custom/nav";
 
 export interface NavLink {
@@ -64,13 +65,18 @@ function buildStaticNavigation(t: TFunction): NavigationProps {
         keywords: ["goals", "fire", "retire", "retirement", "savings", "planner"],
         label: t("common:nav.label_goals"),
       },
-      {
-        icon: <Icons.Sparkles className="size-6" />,
-        title: t("common:assistant"),
-        href: "/assistant",
-        keywords: ["ai", "assistant", "chat", "help", "ask"],
-        label: t("common:nav.label_assistant"),
-      },
+      // [CUSTOM] Hide AI Assistant in slim self-hosted web fork (ai feature disabled in Docker build)
+      ...(isTauri
+        ? [
+            {
+              icon: <Icons.Sparkles className="size-6" />,
+              title: t("common:assistant"),
+              href: "/assistant",
+              keywords: ["ai", "assistant", "chat", "help", "ask"],
+              label: t("common:nav.label_assistant"),
+            },
+          ]
+        : []),
       // [CUSTOM] Polish fork hub navigation item
       ...buildCustomNavItems(t),
     ],

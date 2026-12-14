@@ -27,6 +27,8 @@ use crate::main_lib::AppState;
 #[derive(Clone)]
 pub struct AuthState {
     pub auth: Option<Arc<AuthManager>>,
+    // [CUSTOM] Feature-gated OIDC manager
+    #[cfg(feature = "oidc")]
     pub oidc: Option<Arc<crate::oidc::OidcManager>>,
 }
 
@@ -38,17 +40,23 @@ impl AuthState {
             .map(AuthManager::new)
             .transpose()?
             .map(Arc::new);
+        #[cfg(feature = "oidc")]
         let oidc = match config.oidc.as_ref() {
             Some(oidc) => Some(Arc::new(
                 crate::oidc::OidcManager::discover(oidc, config.secrets_encryption_key).await?,
             )),
             None => None,
         };
-        Ok(Self { auth, oidc })
+        Ok(Self {
+            auth,
+            #[cfg(feature = "oidc")]
+            oidc,
+        })
     }
 }
 
 pub(crate) fn router<S: Clone + Send + Sync + 'static>(state: AuthState) -> axum::Router<S> {
+    #[cfg(feature = "oidc")]
     use crate::oidc;
     use axum::routing::get;
     use tower_governor::{governor::GovernorConfigBuilder, GovernorLayer};
@@ -59,19 +67,42 @@ pub(crate) fn router<S: Clone + Send + Sync + 'static>(state: AuthState) -> axum
         .finish()
         .expect("valid governor config");
 
-    // Rate limit the OIDC start + callback the same way (per peer IP).
-    let oidc_login_governor = GovernorConfigBuilder::default()
-        .per_second(12)
-        .burst_size(5)
-        .finish()
-        .expect("valid governor config");
-    let oidc_governor = GovernorConfigBuilder::default()
-        .per_second(12)
-        .burst_size(5)
-        .finish()
-        .expect("valid governor config");
+    #[cfg(feature = "oidc")]
+    let router = {
+        // Rate limit the OIDC start + callback the same way (per peer IP).
+        let oidc_login_governor = GovernorConfigBuilder::default()
+            .per_second(12)
+            .burst_size(5)
+            .finish()
+            .expect("valid governor config");
+        let oidc_governor = GovernorConfigBuilder::default()
+            .per_second(12)
+            .burst_size(5)
+            .finish()
+            .expect("valid governor config");
 
-    axum::Router::new()
+        axum::Router::new()
+            .route("/auth/status", get(auth_status))
+            .route(
+                "/auth/login",
+                axum::routing::post(login).layer(GovernorLayer::new(login_governor)),
+            )
+            .route("/auth/logout", axum::routing::post(logout))
+            .route("/auth/me", get(auth_me))
+            .route(
+                "/auth/oidc/login",
+                get(oidc::oidc_login).layer(GovernorLayer::new(oidc_login_governor)),
+            )
+            .route("/auth/oidc/logout", get(oidc::oidc_logout))
+            .route(
+                "/auth/oidc/callback",
+                get(oidc::oidc_callback).layer(GovernorLayer::new(oidc_governor)),
+            )
+            .with_state(state)
+    };
+
+    #[cfg(not(feature = "oidc"))]
+    let router = axum::Router::new()
         .route("/auth/status", get(auth_status))
         .route(
             "/auth/login",
@@ -79,16 +110,9 @@ pub(crate) fn router<S: Clone + Send + Sync + 'static>(state: AuthState) -> axum
         )
         .route("/auth/logout", axum::routing::post(logout))
         .route("/auth/me", get(auth_me))
-        .route(
-            "/auth/oidc/login",
-            get(oidc::oidc_login).layer(GovernorLayer::new(oidc_login_governor)),
-        )
-        .route("/auth/oidc/logout", get(oidc::oidc_logout))
-        .route(
-            "/auth/oidc/callback",
-            get(oidc::oidc_callback).layer(GovernorLayer::new(oidc_governor)),
-        )
-        .with_state(state)
+        .with_state(state);
+
+    router
 }
 
 /// Controls when the `Secure` attribute is set on session cookies.
@@ -449,9 +473,13 @@ pub async fn auth_me(
 pub async fn auth_status(
     axum::extract::State(state): axum::extract::State<AuthState>,
 ) -> Json<AuthStatusResponse> {
+    #[cfg(feature = "oidc")]
+    let oidc_enabled = state.oidc.is_some();
+    #[cfg(not(feature = "oidc"))]
+    let oidc_enabled = false;
     Json(AuthStatusResponse {
         requires_password: state.auth.as_ref().is_some_and(|auth| auth.has_password()),
-        oidc_enabled: state.oidc.is_some(),
+        oidc_enabled,
     })
 }
 

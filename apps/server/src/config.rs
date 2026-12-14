@@ -5,6 +5,8 @@ use anyhow::Context;
 use crate::auth::{
     decode_secret_key, derive_database_key, derive_keys, AuthConfig, CookieSecurePolicy,
 };
+// [CUSTOM] Feature-gated OIDC configuration
+#[cfg(feature = "oidc")]
 use crate::oidc::OidcConfig;
 
 #[derive(Clone)]
@@ -33,6 +35,7 @@ pub struct Config {
     /// Session-signing config. Present when password login OR OIDC is configured.
     pub auth: Option<AuthConfig>,
     /// OIDC SSO config. Present when `WF_OIDC_ISSUER_URL` + `WF_OIDC_CLIENT_ID` are set.
+    #[cfg(feature = "oidc")]
     pub oidc: Option<OidcConfig>,
     /// Expose the `/mcp` endpoint (WF_MCP_ENABLED, default false).
     pub mcp_enabled: bool,
@@ -90,10 +93,15 @@ impl Config {
             .map(|hash| hash.trim().to_string())
             .filter(|hash| !hash.is_empty());
 
+        #[cfg(feature = "oidc")]
         let oidc = OidcConfig::from_env()?;
+        #[cfg(feature = "oidc")]
+        let has_oidc = oidc.is_some();
+        #[cfg(not(feature = "oidc"))]
+        let has_oidc = false;
 
         // The session signer is needed whenever ANY auth method is enabled.
-        let auth = if password_hash.is_some() || oidc.is_some() {
+        let auth = if password_hash.is_some() || has_oidc {
             let ttl_minutes = std::env::var("WF_AUTH_TOKEN_TTL_MINUTES")
                 .ok()
                 .and_then(|value| value.parse::<u64>().ok())
@@ -195,6 +203,7 @@ impl Config {
             raw_secret_key,
             secrets_encryption_key,
             auth,
+            #[cfg(feature = "oidc")]
             oidc,
             mcp_enabled,
             mcp_audit_enabled,

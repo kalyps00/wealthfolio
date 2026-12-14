@@ -6,6 +6,8 @@ use axum::{
 use serde::Serialize;
 use std::error::Error as StdError;
 use thiserror::Error;
+// [CUSTOM] Feature-gated AI error conversion
+#[cfg(feature = "ai")]
 use wealthfolio_ai::ProviderApiError;
 use wealthfolio_core::activities::ActivityError;
 use wealthfolio_core::errors::{DatabaseError, Error as CoreError, PublicError};
@@ -28,6 +30,8 @@ pub enum ApiError {
     Forbidden(String),
     #[error("{0}")]
     Internal(String),
+    // [CUSTOM] Feature-gated AI provider error variant
+    #[cfg(feature = "ai")]
     #[error("{0}")]
     Provider(#[from] ProviderApiError),
     #[error("{0}")]
@@ -89,6 +93,7 @@ impl IntoResponse for ApiError {
     fn into_response(self) -> Response {
         let error = match &self {
             Self::Core(error) => error.public_error(),
+            #[cfg(feature = "ai")]
             Self::Provider(error) => error.public_error(),
             Self::NotFound => PublicError::new("not_found", "The requested item was not found."),
             Self::NotImplemented(_) => {
@@ -141,7 +146,9 @@ impl IntoResponse for ApiError {
             },
             ApiError::NotFound => StatusCode::NOT_FOUND,
             ApiError::NotImplemented(_) => StatusCode::NOT_IMPLEMENTED,
-            ApiError::BadRequest(_) | ApiError::Provider(_) => StatusCode::BAD_REQUEST,
+            ApiError::BadRequest(_) => StatusCode::BAD_REQUEST,
+            #[cfg(feature = "ai")]
+            ApiError::Provider(_) => StatusCode::BAD_REQUEST,
             ApiError::Unauthorized(_) => StatusCode::UNAUTHORIZED,
             // An upstream rate limit reaches the app as a reviewed control code.
             ApiError::Forbidden(_) if error.error_code == "RATE_LIMITED" => {
